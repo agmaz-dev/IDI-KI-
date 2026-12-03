@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { createFileRoute } from '@tanstack/react-router'
 import { route } from '@/constants/routes'
 import HeaderPage from '@/containers/HeaderPage'
@@ -729,7 +730,7 @@ function MCPServersDesktop() {
                                 alt="Jan"
                                 className="w-3 h-3 object-contain"
                               />
-                              <span>Official</span>
+                              <span>{uiText("Official")}</span>
                             </div>
                           )}
                         </div>
@@ -764,8 +765,7 @@ function MCPServersDesktop() {
                               {config.official && (
                                 <div className="mt-2 text-xs text-muted-foreground pt-2">
                                   <p className="mb-1">
-                                    Requires Jan Browser Extension to be installed
-                                    in your Chrome-based browser.
+                                    {uiText("Requires Jan Browser Extension to be installed in your Chrome-based browser.") + ' '}
                                   </p>
                                   <a
                                     href="https://chromewebstore.google.com/detail/jan-browser-mcp/mkciifcjehgnpaigoiaakdgabbpfppal"
@@ -773,7 +773,7 @@ function MCPServersDesktop() {
                                     rel="noopener noreferrer"
                                     className="text-blue-500 hover:underline"
                                   >
-                                    Install Extension →
+                                    {uiText("Install Extension →") + ' '}
                                   </a>
                                 </div>
                               )}

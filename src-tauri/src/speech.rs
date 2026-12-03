@@ -1,6 +1,5 @@
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde::Deserialize;
-use std::path::PathBuf;
 use std::process::Stdio;
 use std::time::Duration;
 use tokio::{
@@ -10,44 +9,10 @@ use tokio::{
 };
 
 const MAX_WAV_BYTES: usize = 16000 * 2 * 125 + 44;
-static VOXTRAL: Mutex<Option<VoxtralWorker>> = Mutex::const_new(None);
+static PARAKEET: Mutex<Option<ParakeetWorker>> = Mutex::const_new(None);
 static READING: Mutex<()> = Mutex::const_new(());
 
-fn speech_command(operation: &str, module: &str) -> Result<Command, String> {
-    let resources = PathBuf::from("/Applications/FA KI Desktop.app/Contents/Resources");
-    let data = dirs::data_dir()
-        .ok_or("Das Verzeichnis für lokale Modelle wurde nicht gefunden.")?
-        .join("FA KI Desktop");
-    if !resources.join("app/lib").join(module).is_file() {
-        return Err(
-            "Die Sprachmodule von FA KI Desktop wurden im Programme-Ordner nicht gefunden.".into(),
-        );
-    }
-
-    let current_exe = std::env::current_exe().map_err(|error| error.to_string())?;
-    let bundled_bun = current_exe.with_file_name("bun");
-    let bun = if bundled_bun.is_file() {
-        bundled_bun
-    } else {
-        PathBuf::from("/Applications/Jan.app/Contents/MacOS/bun")
-    };
-
-    let mut command = Command::new(bun);
-    command
-        .args(["--eval", include_str!("speech_bridge.cjs"), "--", operation])
-        .arg(&resources)
-        .arg(&data)
-        .env("NO_PROXY", "127.0.0.1,localhost")
-        .env("no_proxy", "127.0.0.1,localhost")
-        .env_remove("FA_PTTS")
-        .env_remove("BUN_OPTIONS")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .kill_on_drop(true);
-    Ok(command)
-}
-
-struct VoxtralWorker {
+struct ParakeetWorker {
     child: Child,
     input: ChildStdin,
     output: Lines<BufReader<ChildStdout>>,
@@ -60,15 +25,24 @@ enum DictationReply {
     Error { error: String },
 }
 
-impl VoxtralWorker {
+impl ParakeetWorker {
     fn start() -> Result<Self, String> {
-        let mut child = speech_command("voxtral", "voxtral.js")?
-            .process_group(0)
+        let current_exe = std::env::current_exe().map_err(|error| error.to_string())?;
+        let helper = current_exe.with_file_name("jan-parakeet");
+        let models = current_exe
+            .parent()
+            .ok_or("Das Verzeichnis der App wurde nicht gefunden.")?
+            .join("../Resources/parakeet-tdt-0.6b-v3-coreml");
+        let mut child = Command::new(helper)
+            .arg(models)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
             .stderr(Stdio::inherit())
+            .kill_on_drop(true)
             .spawn()
-            .map_err(|error| format!("Voxtral konnte nicht starten: {error}"))?;
-        let input = child.stdin.take().ok_or("Voxtral kann keine Daten empfangen.")?;
-        let output = child.stdout.take().ok_or("Voxtral kann keine Antwort senden.")?;
+            .map_err(|error| format!("Parakeet konnte nicht starten: {error}"))?;
+        let input = child.stdin.take().ok_or("Parakeet kann keine Daten empfangen.")?;
+        let output = child.stdout.take().ok_or("Parakeet kann keine Antwort senden.")?;
         Ok(Self {
             child,
             input,
@@ -82,7 +56,7 @@ impl VoxtralWorker {
         self.input
             .write_all(&line)
             .await
-            .map_err(|error| format!("Die Verbindung zu Voxtral wurde unterbrochen: {error}"))
+            .map_err(|error| format!("Die Verbindung zu Parakeet wurde unterbrochen: {error}"))
     }
 
     async fn dictate(&mut self, wav: String) -> Result<DictationReply, String> {
@@ -92,39 +66,27 @@ impl VoxtralWorker {
             .output
             .next_line()
             .await
-            .map_err(|error| format!("Voxtral hat keine lesbare Antwort gesendet: {error}"))?
-            .ok_or("Voxtral hat die Verbindung geschlossen.")?;
-        serde_json::from_str(&line).map_err(|_| "Voxtral hat eine ungültige Antwort gesendet.".into())
+            .map_err(|error| format!("Parakeet hat keine lesbare Antwort gesendet: {error}"))?
+            .ok_or("Parakeet hat die Verbindung geschlossen.")?;
+        serde_json::from_str(&line).map_err(|_| "Parakeet hat eine ungültige Antwort gesendet.".into())
     }
 }
 
-impl Drop for VoxtralWorker {
-    fn drop(&mut self) {
-        if let Some(pid) = self.child.id() {
-            // The helper and its llama-server share a dedicated process group.
-            let _ = nix::sys::signal::killpg(
-                nix::unistd::Pid::from_raw(pid as i32),
-                nix::sys::signal::Signal::SIGTERM,
-            );
-        }
-    }
-}
-
-fn ensure_worker(slot: &mut Option<VoxtralWorker>) -> Result<&mut VoxtralWorker, String> {
+fn ensure_worker(slot: &mut Option<ParakeetWorker>) -> Result<&mut ParakeetWorker, String> {
     if let Some(worker) = slot {
         if !matches!(worker.child.try_wait(), Ok(None)) {
             *slot = None;
         }
     }
     if slot.is_none() {
-        return Ok(slot.insert(VoxtralWorker::start()?));
+        return Ok(slot.insert(ParakeetWorker::start()?));
     }
     Ok(slot.as_mut().expect("worker was initialized"))
 }
 
 #[tauri::command]
-pub async fn speech_warm_voxtral() -> Result<(), String> {
-    let Ok(mut slot) = VOXTRAL.try_lock() else {
+pub async fn speech_warm_dictation() -> Result<(), String> {
+    let Ok(mut slot) = PARAKEET.try_lock() else {
         return Ok(());
     };
     let worker = ensure_worker(&mut slot)?;
@@ -137,14 +99,14 @@ pub async fn speech_warm_voxtral() -> Result<(), String> {
         Ok(Ok(())) => Ok(()),
         _ => {
             *slot = None;
-            Err("Voxtral konnte nicht vorbereitet werden.".into())
+            Err("Parakeet konnte nicht vorbereitet werden.".into())
         }
     }
 }
 
 #[tauri::command]
 pub async fn speech_dictate(wav: String) -> Result<String, String> {
-    let mut slot = VOXTRAL.lock().await;
+    let mut slot = PARAKEET.lock().await;
     if wav.len() > MAX_WAV_BYTES.div_ceil(3) * 4 {
         return Err("Die Aufnahme ist zu lang.".into());
     }
@@ -167,41 +129,67 @@ pub async fn speech_dictate(wav: String) -> Result<String, String> {
             *slot = None;
             match other {
                 Ok(Err(error)) => Err(error),
-                _ => Err("Voxtral hat zu lange gebraucht.".into()),
+                _ => Err("Parakeet hat zu lange gebraucht.".into()),
             }
         }
     }
 }
 
 async fn synthesize(text: &str) -> Result<Vec<u8>, String> {
-    let mut child = speech_command("speak", "phonon.js")?
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|error| format!("Die Sprachfunktion konnte nicht starten: {error}"))?;
-    let mut stdin = child.stdin.take().ok_or("Die Spracheingabe ist nicht verfügbar.")?;
-    let output = tokio::time::timeout(Duration::from_secs(125), async {
-        let written = stdin.write_all(text.as_bytes()).await;
-        drop(stdin);
-        let output = child.wait_with_output().await?;
-        if output.status.success() {
-            written?;
-        }
-        Ok::<_, std::io::Error>(output)
-    })
+    let executable = std::env::current_exe().map_err(|error| error.to_string())?;
+    let resources = executable
+        .parent()
+        .ok_or("Das Verzeichnis der App wurde nicht gefunden.")?
+        .join("../Resources/phonon");
+    let ptts = executable.with_file_name("ptts");
+    let model = resources.join("phonon-40m-multilingual");
+    let voice = resources.join("anton.safetensors");
+    if !ptts.is_file() || !model.join("model.q8.gguf").is_file() || !voice.is_file() {
+        return Err("Diese Jan-Installation enthält das lokale Phonon-Modell oder die Stimme Anton nicht vollständig.".into());
+    }
+
+    let temporary = tempfile::Builder::new()
+        .prefix("jan-phonon-")
+        .tempdir()
+        .map_err(|error| format!("Die Sprachausgabe konnte nicht vorbereitet werden: {error}"))?;
+    let wav = temporary.path().join("sprache.wav");
+    let threads = std::thread::available_parallelism()
+        .map_or(2, |cores| (cores.get() / 2).clamp(2, 8));
+    let output = tokio::time::timeout(
+        Duration::from_secs(125),
+        Command::new(ptts)
+            .arg("--model")
+            .arg(model)
+            .args(["--lang", "de", "--quant", "q8"])
+            .arg("--voice")
+            .arg(voice)
+            .args(["--threads", &threads.to_string(), "-o"])
+            .arg(&wav)
+            .args(["--", text])
+            .env("HF_HUB_OFFLINE", "1")
+            .env("NO_COLOR", "1")
+            .env_remove("HF_TOKEN")
+            .stdin(Stdio::null())
+            .kill_on_drop(true)
+            .output(),
+    )
     .await
-    .map_err(|_| "Die Sprachfunktion hat zu lange gebraucht.".to_string())?
-    .map_err(|error| format!("Die Sprachfunktion wurde unterbrochen: {error}"))?;
+    .map_err(|_| "Die Sprachausgabe hat zu lange gebraucht.".to_string())?
+    .map_err(|error| format!("Das Phonon-Programm konnte nicht ausgeführt werden: {error}"))?;
 
     if !output.status.success() {
         return Err(String::from_utf8_lossy(&output.stderr)
             .lines()
+            .rev()
             .find(|line| !line.trim().is_empty())
             .unwrap_or("Die Sprachfunktion ist fehlgeschlagen.")
             .chars()
             .take(500)
             .collect());
     }
-    Ok(output.stdout)
+    tokio::fs::read(wav)
+        .await
+        .map_err(|error| format!("Phonon hat keine lesbare Aufnahme erzeugt: {error}"))
 }
 
 #[tauri::command]
@@ -211,7 +199,7 @@ pub async fn speech_speak(text: String) -> Result<tauri::ipc::Response, String> 
         return Err("Der Textabschnitt zum Vorlesen ist leer oder zu lang.".into());
     }
     let audio = synthesize(&text).await?;
-    if audio.len() <= 44 || !audio.starts_with(b"RIFF") {
+    if audio.len() <= 44 || !audio.starts_with(b"RIFF") || &audio[8..12] != b"WAVE" {
         return Err("Phonon hat keine abspielbare Aufnahme erzeugt.".into());
     }
     Ok(tauri::ipc::Response::new(audio))

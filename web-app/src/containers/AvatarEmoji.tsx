@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import React, { memo } from 'react'
 
 /**
@@ -23,7 +24,7 @@ export const AvatarEmoji: React.FC<AvatarEmojiProps> = memo(({
 }) => {
   if (!avatar) return null
   if (isCustomImageAvatar(avatar)) {
-    return <img src={avatar} alt="Custom avatar" className={imageClassName} />
+    return <img src={avatar} alt={uiText("Custom avatar")} className={imageClassName} />
   }
 
   return <span className={textClassName}>{avatar}</span>

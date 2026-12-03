@@ -20,6 +20,7 @@ import { useModelProvider } from '@/hooks/useModelProvider'
 import { useServiceHub } from '@/hooks/useServiceHub'
 import { cn, getModelDisplayName } from '@/lib/utils'
 import { useTranslation } from '@/i18n/react-i18next-compat'
+import { uiText } from '@/i18n/uiText'
 import { useAppState } from '@/hooks/useAppState'
 import { paramsSettings, samplerKeysForProvider } from '@/lib/predefinedParams'
 
@@ -295,14 +296,14 @@ export function ModelSettingFields({ model, provider }: ModelSettingProps) {
             <div key="fit_ctx" className="space-y-2">
               <div className="flex items-start justify-between gap-8">
                 <div className="mb-1 truncate">
-                  <span title={fitCtxSetting.title} className="font-medium">
-                    {fitCtxSetting.title}
+                  <span title={uiText(fitCtxSetting.title)} className="font-medium">
+                    {uiText(fitCtxSetting.title)}
                   </span>
                 </div>
                 <DynamicControllerSetting
                   key={fitCtxSetting.key}
-                  title={fitCtxSetting.title}
-                  description={fitCtxSetting.description}
+                  title={uiText(fitCtxSetting.title)}
+                  description={uiText(fitCtxSetting.description)}
                   controllerType={fitCtxSetting.controller_type}
                   controllerProps={fitCtxSetting.controller_props}
                   onChange={(newValue) =>
@@ -311,7 +312,7 @@ export function ModelSettingFields({ model, provider }: ModelSettingProps) {
                 />
               </div>
               <p className="text-muted-foreground leading-normal text-xs">
-                {fitCtxSetting.description}
+                {uiText(fitCtxSetting.description)}
               </p>
             </div>
           )}
@@ -351,12 +352,12 @@ export function ModelSettingFields({ model, provider }: ModelSettingProps) {
                   )}
                 >
                   <div className="mb-1 truncate">
-                    <span title={config.title} className="font-medium">{config.title}</span>
+                    <span title={uiText(config.title)} className="font-medium">{uiText(config.title)}</span>
                   </div>
                   <DynamicControllerSetting
                     key={config.key}
-                    title={config.title}
-                    description={config.description}
+                    title={uiText(config.title)}
+                    description={uiText(config.description)}
                     controllerType={config.controller_type}
                     disabledReason={
                       fitEnabled && key === 'ngl'
@@ -371,7 +372,7 @@ export function ModelSettingFields({ model, provider }: ModelSettingProps) {
                   />
                 </div>
                 <p className="text-muted-foreground leading-normal text-xs">
-                  {config.description}
+                  {uiText(config.description)}
                 </p>
               </div>
             )

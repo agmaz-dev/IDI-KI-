@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { createFileRoute } from '@tanstack/react-router'
 import { route } from '@/constants/routes'
 import SettingsMenu from '@/containers/SettingsMenu'
@@ -52,7 +53,7 @@ function ShortcutKeys({ spec }: { spec: ShortcutSpec }) {
     parts.push(<Kbd key="meta"><PlatformMetaKey /></Kbd>)
   }
   if (spec.ctrlKey) {
-    parts.push(<Kbd key="ctrl">Ctrl</Kbd>)
+    parts.push(<Kbd key="ctrl">{uiText("Ctrl")}</Kbd>)
   }
   if (spec.metaKey) {
     parts.push(<Kbd key="cmd">⌘</Kbd>)
@@ -61,7 +62,7 @@ function ShortcutKeys({ spec }: { spec: ShortcutSpec }) {
     parts.push(<Kbd key="alt">Alt</Kbd>)
   }
   if (spec.shiftKey) {
-    parts.push(<Kbd key="shift">Shift</Kbd>)
+    parts.push(<Kbd key="shift">{uiText("Shift")}</Kbd>)
   }
 
   // Add the main key with proper formatting
@@ -120,7 +121,7 @@ function Shortcuts() {
                 description={t('settings:shortcuts.sendMessageDesc')}
                 actions={
                   <KbdGroup>
-                    <Kbd>Enter</Kbd>
+                    <Kbd>{uiText("Enter")}</Kbd>
                   </KbdGroup>
                 }
               />
@@ -129,8 +130,8 @@ function Shortcuts() {
                 description={t('settings:shortcuts.newLineDesc')}
                 actions={
                   <KbdGroup>
-                    <Kbd>Shift</Kbd>
-                    <Kbd>Enter</Kbd>
+                    <Kbd>{uiText("Shift")}</Kbd>
+                    <Kbd>{uiText("Enter")}</Kbd>
                   </KbdGroup>
                 }
               />

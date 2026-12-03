@@ -4,6 +4,8 @@ import { DropdownControl } from '@/containers/dynamicControllerSetting/DropdownC
 import { TextareaControl } from '@/containers/dynamicControllerSetting/TextareaControl'
 import { SliderControl } from '@/containers/dynamicControllerSetting/SliderControl'
 
+import { uiText } from '@/i18n/uiText'
+
 // Dynamic controller component that renders the appropriate control based on controller_type
 type DynamicControllerProps = {
   key?: string
@@ -49,7 +51,7 @@ export function DynamicControllerSetting({
   return (
     <div
       className="opacity-50 pointer-events-none select-none"
-      title={disabledReason}
+      title={uiText(disabledReason)}
       aria-disabled
     >
       {control}
@@ -73,7 +75,7 @@ function renderControl(
     return (
       <InputControl
         type={controllerProps.type}
-        placeholder={controllerProps.placeholder}
+        placeholder={controllerProps.placeholder && uiText(controllerProps.placeholder)}
         value={
           typeof controllerProps.value === 'number'
             ? controllerProps.value
@@ -104,7 +106,10 @@ function renderControl(
     return (
       <DropdownControl
         value={controllerProps.value as string}
-        options={controllerProps.options}
+        options={controllerProps.options?.map((option) => ({
+          ...option,
+          name: uiText(option.name),
+        }))}
         recommended={controllerProps.recommended}
         onChange={(newValue) => onChange(newValue)}
       />
@@ -112,7 +117,7 @@ function renderControl(
   } else if (controllerType === 'textarea') {
     return (
       <TextareaControl
-        placeholder={controllerProps.placeholder}
+        placeholder={controllerProps.placeholder && uiText(controllerProps.placeholder)}
         value={(controllerProps.value as string) || ''}
         inputActions={controllerProps.input_actions}
         rows={controllerProps.rows}

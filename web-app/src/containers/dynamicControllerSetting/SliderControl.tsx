@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import * as React from 'react'
 import { SliderProps } from '@radix-ui/react-slider'
 import { Slider } from '@/components/ui/slider'
@@ -106,7 +107,7 @@ export function SliderControl({
       </div>
       {isExceedingMax && (
         <p className="text-xs text-destructive mt-1">
-          Maximum value allowed is <span className="font-medium">{max}</span>
+          {uiText("Maximum value allowed is") + ' '}<span className="font-medium">{max}</span>
         </p>
       )}
     </div>

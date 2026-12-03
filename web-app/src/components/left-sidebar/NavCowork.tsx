@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -102,7 +103,7 @@ const SessionItem = memo(function SessionItem({
         {isRunning && (
           <Loader2 className="size-3 shrink-0 animate-spin text-muted-foreground" />
         )}
-        <span className="truncate">{session.title}</span>
+        <span className="truncate">{session.title === 'New session' ? uiText('New session') : session.title}</span>
       </SidebarMenuButton>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -111,7 +112,7 @@ const SessionItem = memo(function SessionItem({
             className="hover:bg-sidebar-foreground/8"
           >
             <MoreHorizontal />
-            <span className="sr-only">More</span>
+            <span className="sr-only">{uiText("More")}</span>
           </SidebarMenuAction>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -122,7 +123,7 @@ const SessionItem = memo(function SessionItem({
           <DropdownMenuItem
             variant="destructive"
             onSelect={() =>
-              onRequestDelete({ id: session.id, title: session.title })
+              onRequestDelete({ id: session.id, title: session.title === 'New session' ? uiText('New session') : session.title })
             }
           >
             <Trash2 />

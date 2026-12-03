@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { createRootRoute, Outlet } from '@tanstack/react-router'
 // import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 
@@ -64,8 +65,8 @@ const AppLayout = () => {
         {IS_TAURI && (
           <div
             className="fixed w-full h-12 z-20 top-0 cursor-grab active:cursor-grabbing"
-            title="Drag window"
-            aria-label="Window drag area"
+            title={uiText("Drag window")}
+            aria-label={uiText("Window drag area")}
             data-tauri-drag-region
           />
         )}

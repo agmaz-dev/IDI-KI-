@@ -41,6 +41,7 @@ export interface ModelParameters {
   stop_sequences?: string[]
 }
 
+import { uiText } from '@/i18n/uiText'
 import {
   extractReasoningMiddleware,
   wrapLanguageModel,
@@ -643,7 +644,7 @@ function notifySamplingStripped(reason: string): void {
   lastSamplingNoticeAt = now
   void import('sonner')
     .then(({ toast }) => {
-      toast.warning('Sampling parameters dropped', {
+      toast.warning(uiText("Sampling parameters dropped"), {
         description: `${cleanUpstreamErrorMessage(reason)} — request retried without your sampling overrides. Adjust in the Sampling popover.`,
       })
     })

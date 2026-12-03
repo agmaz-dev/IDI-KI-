@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 ﻿import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,7 +38,7 @@ export function FontSizeSwitcher({
             <Card className="w-full border transition-colors shadow-none">
               <CardContent className="flex flex-row items-center justify-start gap-4 p-4">
                 <RadioGroupItem value={item.value} id={item.value} />
-                <span className="text-sm font-medium">{item.label}</span>
+                <span className="text-sm font-medium">{uiText(item.label)}</span>
               </CardContent>
             </Card>
           </Label>
@@ -50,9 +51,7 @@ export function FontSizeSwitcher({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm" className="w-full justify-between" title={t('common:adjustFontSize')}>
-          {fontSizeOptions.find(
-            (item: { value: string; label: string }) => item.value === fontSize
-          )?.label || t('common:medium')}
+          {uiText(fontSizeOptions.find((item) => item.value === fontSize)?.label ?? 'Medium')}
           <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground ml-2" />
         </Button>
       </DropdownMenuTrigger>
@@ -66,7 +65,7 @@ export function FontSizeSwitcher({
             )}
             onClick={() => setFontSize(item.value as FontSize)}
           >
-            {item.label}
+            {uiText(item.label)}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

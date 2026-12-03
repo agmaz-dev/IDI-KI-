@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { ReactNode } from 'react'
 import { PlatformFeature } from './types'
 import { getUnavailableFeatureMessage } from './utils'
@@ -30,7 +31,7 @@ export const PlatformGuard = ({
     return (
       <div className="flex items-center justify-center min-h-[400px] text-center p-8">
         <div className="max-w-md">
-          <h2 className="text-xl font-semibold mb-4">Feature Not Available</h2>
+          <h2 className="text-xl font-semibold mb-4">{uiText("Feature Not Available")}</h2>
           <p className="text-muted-foreground">
             {getUnavailableFeatureMessage(feature)}
           </p>

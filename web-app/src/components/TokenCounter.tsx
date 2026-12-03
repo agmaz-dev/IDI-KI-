@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useMemo, useEffect, useState, useRef, memo } from 'react'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import { cn, formatTokenCount } from '@/lib/utils'
@@ -207,7 +208,7 @@ export const TokenCounter = memo(function TokenCounter({
             <IconBrain className="size-4 text-muted-foreground shrink-0" />
             <div className="flex-1 min-w-0">
               <div className="text-xs font-medium text-foreground">
-                Context window
+                {uiText("Context window") + ' '}
               </div>
               {modelDisplayName && (
                 <div className="text-[11px] text-muted-foreground truncate">
@@ -218,7 +219,7 @@ export const TokenCounter = memo(function TokenCounter({
             {modelProps?.isSleeping && (
               <IconMoon
                 className="size-3.5 text-muted-foreground"
-                aria-label="Model sleeping"
+                aria-label={uiText("Model sleeping")}
               />
             )}
           </div>
@@ -260,26 +261,26 @@ export const TokenCounter = memo(function TokenCounter({
             {typeof inputTokens === 'number' && inputTokens > 0 && (
               <Row
                 icon={<IconArrowUp className="size-3.5" />}
-                label="Prompt"
+                label={uiText("Prompt")}
                 value={formatExact(inputTokens)}
               />
             )}
             {typeof outputTokens === 'number' && outputTokens > 0 && (
               <Row
                 icon={<IconArrowDown className="size-3.5" />}
-                label="Completion"
+                label={uiText("Completion")}
                 value={formatExact(outputTokens)}
               />
             )}
             <Row
               icon={<IconSum className="size-3.5" />}
-              label="Used"
+              label={uiText("Used")}
               value={formatExact(totalTokens)}
               strong
             />
             <Row
               icon={<IconRulerMeasure className="size-3.5" />}
-              label="Remaining"
+              label={uiText("Remaining")}
               value={formatExact(remaining)}
             />
           </div>
@@ -290,32 +291,32 @@ export const TokenCounter = memo(function TokenCounter({
               {showFittedBadge && (
                 <span
                   className="flex items-center gap-1"
-                  title={`Configured ctx_len: ${formatExact(tokenData.configuredCtxLen!)}`}
+                  title={uiText("Configured ctx_len: {{size}}", { size: formatExact(tokenData.configuredCtxLen!) })}
                 >
                   <IconAdjustmentsAlt className="size-3" />
-                  Fitted to {formatTokenCount(tokenData.maxTokens)}
+                  {uiText("Fitted to") + ' '}{formatTokenCount(tokenData.maxTokens)}
                 </span>
               )}
               {modelProps?.totalSlots !== undefined &&
                 modelProps.totalSlots > 1 && (
                   <span className="flex items-center gap-1">
                     <IconStack2 className="size-3" />
-                    {modelProps.totalSlots} slots
+                    {modelProps.totalSlots} {' '}{uiText("slots")}
                   </span>
                 )}
               {tokenData.modalities?.vision && (
                 <span
                   className="flex items-center gap-1"
-                  title="Vision input supported"
+                  title={uiText("Vision input supported")}
                 >
                   <IconPhoto className="size-3" />
-                  Vision
+                  {uiText("Vision")}
                 </span>
               )}
               {tokenData.modalities?.audio && (
                 <span
                   className="flex items-center gap-1"
-                  title="Audio input supported"
+                  title={uiText("Audio input supported")}
                 >
                   <IconMicrophone className="size-3" />
                   Audio
@@ -366,7 +367,7 @@ function TokenCountOnly({
             <IconBrain className="size-4 text-muted-foreground shrink-0" />
             <div className="flex-1 min-w-0">
               <div className="text-xs font-medium text-foreground">
-                Token usage
+                {uiText("Token usage") + ' '}
               </div>
               {modelDisplayName && (
                 <div className="text-[11px] text-muted-foreground truncate">
@@ -379,20 +380,20 @@ function TokenCountOnly({
             {typeof inputTokens === 'number' && inputTokens > 0 && (
               <Row
                 icon={<IconArrowUp className="size-3.5" />}
-                label="Prompt"
+                label={uiText("Prompt")}
                 value={formatExact(inputTokens)}
               />
             )}
             {typeof outputTokens === 'number' && outputTokens > 0 && (
               <Row
                 icon={<IconArrowDown className="size-3.5" />}
-                label="Completion"
+                label={uiText("Completion")}
                 value={formatExact(outputTokens)}
               />
             )}
             <Row
               icon={<IconSum className="size-3.5" />}
-              label="Used"
+              label={uiText("Used")}
               value={formatExact(totalTokens)}
               strong
             />

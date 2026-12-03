@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
+import { uiText } from '@/i18n/uiText'
 import { useControllableState } from '@radix-ui/react-use-controllable-state'
 import {
   Collapsible,
@@ -426,7 +427,7 @@ const ToolImage = memo(({ data, index }: ToolImageProps) => {
     <div key={index} className="inline-block">
       <img
         src={preparedUrl}
-        alt="Tool output"
+        alt={uiText("Tool output")}
         className="max-w-full max-h-96 w-auto h-auto object-contain rounded-md border"
       />
     </div>

@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import TextareaAutosize from 'react-textarea-autosize'
 import { cn, formatBytes } from '@/lib/utils'
 import { usePrompt } from '@/hooks/usePrompt'
@@ -1141,7 +1142,7 @@ const ChatInput = memo(function ChatInput({
         )
         if (hasOversized) {
           toast.error(t('chat:notices.fileTooLarge'), {
-            description: `One or more files exceed the ${maxFileSizeMB}MB limit`,
+            description: uiText("One or more files exceed the {{limit}}MB limit", { limit: maxFileSizeMB }),
           })
           return
         }
@@ -1174,7 +1175,7 @@ const ChatInput = memo(function ChatInput({
       })
 
       if (duplicates.length > 0) {
-        toast.warning('Files already attached', {
+        toast.warning(uiText("Files already attached"), {
           description: `${duplicates.join(', ')} ${duplicates.length === 1 ? 'is' : 'are'} already in the list`,
         })
       }
@@ -1394,7 +1395,7 @@ const ChatInput = memo(function ChatInput({
               setAttachmentsForThread(attachmentsKey, (prev) =>
                 prev.filter((a) => !matchImg(a))
               )
-              toast.error(`Failed to ingest ${img.name}`, {
+              toast.error(uiText("Failed to ingest {{name}}", { name: img.name }), {
                 description:
                   error instanceof Error ? error.message : String(error),
               })
@@ -1413,7 +1414,7 @@ const ChatInput = memo(function ChatInput({
 
     // Display validation errors
     if (duplicates.length > 0) {
-      toast.warning('Some images already attached', {
+      toast.warning(uiText("Some images already attached"), {
         description: `${duplicates.join(', ')} ${duplicates.length === 1 ? 'is' : 'are'} already in the list`,
       })
     }
@@ -1540,7 +1541,7 @@ const ChatInput = memo(function ChatInput({
       }
 
       if (duplicates.length > 0) {
-        toast.warning('Some audio files already attached', {
+        toast.warning(uiText("Some audio files already attached"), {
           description: `${duplicates.join(', ')} ${duplicates.length === 1 ? 'is' : 'are'} already in the list`,
         })
       }
@@ -1674,7 +1675,7 @@ const ChatInput = memo(function ChatInput({
       }
 
       if (duplicates.length > 0) {
-        toast.warning('Some video files already attached', {
+        toast.warning(uiText("Some video files already attached"), {
           description: `${duplicates.join(', ')} ${duplicates.length === 1 ? 'is' : 'are'} already in the list`,
         })
       }
@@ -2126,14 +2127,14 @@ const ChatInput = memo(function ChatInput({
                                 </div>
                                 <div className="opacity-70">
                                   {isImage
-                                    ? att.mimeType || 'image'
+                                    ? att.mimeType || uiText("image")
                                     : isAudio
                                       ? att.audioFormat
                                         ? `.${att.audioFormat}${durLabel ? ` · ${durLabel}` : ''}`
                                         : 'audio'
                                       : ext
                                         ? `.${ext}`
-                                        : 'document'}
+                                        : uiText("document")}
                                   {att.size
                                     ? ` · ${formatBytes(att.size, {
                                         decimals: (_, unit) =>
@@ -2340,7 +2341,7 @@ const ChatInput = memo(function ChatInput({
                     {hasMmproj && (
                       <DropdownMenuItem onClick={() => void openImagePicker()}>
                         <IconPhoto size={18} className="text-muted-foreground" />
-                        <span>Add Images</span>
+                        <span>{uiText("Add Images")}</span>
                         <input
                           type="file"
                           ref={fileInputRef}
@@ -2353,7 +2354,7 @@ const ChatInput = memo(function ChatInput({
                     {audioSupported && (
                       <DropdownMenuItem onClick={() => void openAudioPicker()}>
                         <IconMusic size={18} className="text-muted-foreground" />
-                        <span>Add Audio</span>
+                        <span>{uiText("Add Audio")}</span>
                         <input
                           type="file"
                           ref={audioInputRef}
@@ -2367,7 +2368,7 @@ const ChatInput = memo(function ChatInput({
                     {videoSupported && (
                       <DropdownMenuItem onClick={() => void openVideoPicker()}>
                         <IconVideo size={18} className="text-muted-foreground" />
-                        <span>Add Video</span>
+                        <span>{uiText("Add Video")}</span>
                         <input
                           type="file"
                           ref={videoInputRef}
@@ -2378,6 +2379,22 @@ const ChatInput = memo(function ChatInput({
                         />
                       </DropdownMenuItem>
                     )}
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger>{t('chat:emailDrafts.title')}</DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent>
+                        {(['reply', 'summary', 'translate'] as const).map((draft) => (
+                          <DropdownMenuItem
+                            key={draft}
+                            onSelect={() => {
+                              const template = t(`chat:emailDrafts.${draft}Prompt`)
+                              handlePromptChange(template + usePrompt.getState().prompt)
+                            }}
+                          >
+                            {t(`chat:emailDrafts.${draft}`)}
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
                     {/* RAG document attachments - desktop-only via dialog; shown when feature enabled */}
                     <DropdownMenuItem
                       onClick={handleAttachDocsIngest}
@@ -2396,8 +2413,8 @@ const ChatInput = memo(function ChatInput({
                       )}
                       <span>
                         {ingestingDocs
-                          ? 'Indexing documents…'
-                          : 'Add documents or files'}
+                          ? t('chat:controls.indexing')
+                          : t('chat:controls.addFiles')}
                       </span>
                     </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -2712,7 +2729,7 @@ const ChatInput = memo(function ChatInput({
                         ? THINKING_BUDGET_LEVELS.find(
                             (l) => l.key === currentEffort
                           )!.label
-                        : 'Default'
+                        : uiText('Default')
                       return (
                         <DropdownMenu>
                           <Tooltip>
@@ -2721,7 +2738,7 @@ const ChatInput = memo(function ChatInput({
                                 <Button
                                   variant="ghost"
                                   size="icon-xs"
-                                  aria-label={`Reasoning effort: ${effortLabel}`}
+                                  aria-label={uiText("Reasoning effort: {{effort}}", { effort: uiText(effortLabel) })}
                                 >
                                   <IconBrain
                                     size={18}
@@ -2734,7 +2751,7 @@ const ChatInput = memo(function ChatInput({
                               </DropdownMenuTrigger>
                             </TooltipTrigger>
                             <TooltipContent>
-                              <p>Reasoning effort: {effortLabel}</p>
+                              <p>{uiText("Reasoning effort:") + ' '}{uiText(effortLabel)}</p>
                             </TooltipContent>
                           </Tooltip>
                           <DropdownMenuContent align="start">
@@ -2743,7 +2760,7 @@ const ChatInput = memo(function ChatInput({
                                 clearModelSetting('thinking_budget_tokens')
                               }
                             >
-                              Default
+                              {uiText("Default") + ' '}
                               {!currentEffort && (
                                 <span className="ml-auto text-xs text-muted-foreground">
                                   ✓
@@ -2763,9 +2780,9 @@ const ChatInput = memo(function ChatInput({
                                 }
                               >
                                 {
-                                  THINKING_BUDGET_LEVELS.find(
+                                  uiText(THINKING_BUDGET_LEVELS.find(
                                     (l) => l.key === key
-                                  )!.label
+                                  )!.label)
                                 }
                                 {currentEffort === key && (
                                   <span className="ml-auto text-xs text-muted-foreground">
@@ -2785,18 +2802,14 @@ const ChatInput = memo(function ChatInput({
                         'dropdown',
                         value
                       )
-                    const label =
+                    const label = t(`chat:controls.${reasoningValue}`)
+                    const tooltipText = t(
                       reasoningValue === 'on'
-                        ? 'On'
+                        ? 'chat:controls.reasoningOn'
                         : reasoningValue === 'off'
-                          ? 'Off'
-                          : 'Auto'
-                    const tooltipText =
-                      reasoningValue === 'on'
-                        ? 'Reasoning forced on for every request.'
-                        : reasoningValue === 'off'
-                          ? 'Reasoning disabled for every request.'
-                          : "Reasoning uses the model's default."
+                          ? 'chat:controls.reasoningOff'
+                          : 'chat:controls.reasoningAuto'
+                    )
 
                     // Stored as a symbolic level, not an absolute token count:
                     // the live context size (post auto-fit) is only known once
@@ -2834,7 +2847,7 @@ const ChatInput = memo(function ChatInput({
                               <Button
                                 variant="ghost"
                                 size="icon-xs"
-                                aria-label={`Reasoning: ${label}`}
+                                aria-label={`${t('chat:controls.reasoning')} · ${label}`}
                               >
                                 <IconBrain
                                   size={18}
@@ -2853,7 +2866,7 @@ const ChatInput = memo(function ChatInput({
                         </Tooltip>
                         <DropdownMenuContent align="start">
                           <DropdownMenuItem onClick={() => setReasoning('auto')}>
-                            Auto
+                            {t('chat:controls.auto')}
                             {reasoningValue === 'auto' && (
                               <span className="ml-auto text-xs text-muted-foreground">
                                 ✓
@@ -2861,7 +2874,7 @@ const ChatInput = memo(function ChatInput({
                             )}
                           </DropdownMenuItem>
                           <DropdownMenuItem onClick={() => setReasoning('on')}>
-                            On
+                            {t('chat:controls.on')}
                             {reasoningValue === 'on' && (
                               <span className="ml-auto text-xs text-muted-foreground">
                                 ✓
@@ -2869,7 +2882,7 @@ const ChatInput = memo(function ChatInput({
                             )}
                           </DropdownMenuItem>
                           <DropdownMenuItem onClick={() => setReasoning('off')}>
-                            Off
+                            {t('chat:controls.off')}
                             {reasoningValue === 'off' && (
                               <span className="ml-auto text-xs text-muted-foreground">
                                 ✓
@@ -2881,9 +2894,9 @@ const ChatInput = memo(function ChatInput({
                               <DropdownMenuSeparator />
                               <DropdownMenuSub>
                                 <DropdownMenuSubTrigger>
-                                  <span className="flex-1">Thinking Budget</span>
+                                  <span className="flex-1">{t('chat:controls.budget')}</span>
                                   <span className="text-xs text-muted-foreground">
-                                    {currentBudgetLabel}
+                                    {uiText(currentBudgetLabel)}
                                   </span>
                                 </DropdownMenuSubTrigger>
                                 <DropdownMenuSubContent
@@ -2904,7 +2917,7 @@ const ChatInput = memo(function ChatInput({
                                         className="gap-2"
                                       >
                                         <span className="flex-1">
-                                          {level.label}
+                                          {uiText(level.label)}
                                         </span>
                                         <span className="w-14 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
                                           {approxTokens === -1

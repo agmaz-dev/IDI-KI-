@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { create } from 'zustand'
 import { ulid } from 'ulidx'
 import { getServiceHub } from '@/hooks/useServiceHub'
@@ -354,7 +355,7 @@ export const useThreads = create<ThreadState>()((set, get) => ({
   ) => {
     const newThread: Thread = {
       id: isTemporary ? TEMPORARY_CHAT_ID : ulid(),
-      title: title ?? (isTemporary ? 'Temporary Chat' : 'New Thread'),
+      title: title ?? (isTemporary ? uiText('Temporary Chat') : uiText('New Thread')),
       model,
       updated: Date.now() / 1000,
       assistants: assistant ? [assistant] : [],

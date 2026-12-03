@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -28,7 +29,7 @@ export function ServerHostSwitcher({
         asChild
         className={cn(isServerRunning && 'opacity-50 pointer-events-none')}
       >
-        <Button variant="outline" size="sm" className="w-full justify-between" title="Edit Server Host">
+        <Button variant="outline" size="sm" className="w-full justify-between" title={uiText("Edit Server Host")}>
           {serverHost}
           <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground ml-2" />
         </Button>

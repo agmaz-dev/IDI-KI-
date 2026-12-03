@@ -801,5 +801,39 @@
   "askSelectedCount": "{{count}} ausgewählt",
   "askSomethingElse": "Etwas anderes",
   "askSomethingElsePlaceholder": "Gib deine eigene Antwort ein",
-  "submit": "Senden"
+  "submit": "Senden",
+  "samplerFields": {
+    "temperature": {
+      "title": "Temperatur",
+      "description": "Bestimmt, wie stark die Antworten variieren."
+    },
+    "top_p": {
+      "title": "Top P",
+      "description": "Begrenzt die Auswahl anhand der aufsummierten Wahrscheinlichkeit. Höhere Werte erlauben mehr Abwechslung."
+    },
+    "top_k": {
+      "title": "Top K",
+      "description": "Wählt aus den K wahrscheinlichsten Tokens. 0 deaktiviert die Begrenzung."
+    },
+    "min_p": {
+      "title": "Min P",
+      "description": "Minimale relative Wahrscheinlichkeit, damit ein Token zur Auswahl steht."
+    },
+    "repeat_penalty": {
+      "title": "Wiederholungsstrafe",
+      "description": "Verringert die Wahrscheinlichkeit wiederholter Tokens. 1,0 deaktiviert die Funktion."
+    },
+    "repeat_last_n": {
+      "title": "Rückblick für Wiederholungen",
+      "description": "Anzahl der zuletzt erzeugten Tokens, die bei der Wiederholungsstrafe berücksichtigt werden. 0 deaktiviert die Funktion."
+    },
+    "frequency_penalty": {
+      "title": "Häufigkeitsstrafe",
+      "description": "Verringert Wiederholungen abhängig davon, wie oft ein Token bereits vorkam."
+    },
+    "presence_penalty": {
+      "title": "Präsenzstrafe",
+      "description": "Ermutigt das Modell, neue Themen einzubringen."
+    }
+  }
 }

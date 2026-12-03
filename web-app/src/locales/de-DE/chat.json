@@ -63,5 +63,26 @@
     "generationFailed": "Antwort konnte nicht erstellt werden",
     "stopGenerating": "Antwort stoppen",
     "clearQueued": "Wartende Nachrichten entfernen ({{count}})"
+  },
+  "controls": {
+    "addFiles": "Dokumente oder Dateien hinzufügen",
+    "indexing": "Dokumente werden indexiert …",
+    "reasoning": "Denkmodus",
+    "auto": "Automatisch",
+    "on": "An",
+    "off": "Aus",
+    "reasoningAuto": "Der Denkmodus folgt der Voreinstellung des Modells.",
+    "reasoningOn": "Der Denkmodus ist bei jeder Anfrage aktiv.",
+    "reasoningOff": "Der Denkmodus ist bei jeder Anfrage aus.",
+    "budget": "Denkbudget"
+  },
+  "emailDrafts": {
+    "title": "E-Mail-Entwürfe",
+    "reply": "Antwort entwerfen",
+    "summary": "E-Mail zusammenfassen",
+    "translate": "Ins Deutsche übersetzen",
+    "replyPrompt": "Entwirf eine höfliche Antwort auf die folgende E-Mail. Schreibe auf Deutsch und lass unbekannte Angaben offen.\n\n",
+    "summaryPrompt": "Fasse die folgende E-Mail auf Deutsch zusammen. Liste genannte Fristen und offene Aufgaben auf.\n\n",
+    "translatePrompt": "Übersetze die folgende E-Mail ins Deutsche. Lass Namen, Zahlen und Daten unverändert.\n\n"
   }
 }

@@ -1,0 +1,20 @@
+Sprachkomponenten in Jan
+
+Phonon 40M Multilingual (Gradium), CC BY-NC 4.0
+https://huggingface.co/gradium/phonon-40m-multilingual
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Anton aus dem Phonon-Stimmenkatalog (Gradium), Apache 2.0
+https://huggingface.co/gradium/phonon-voices
+
+PTTS (Gradium), MIT oder Apache 2.0
+https://github.com/gradium-ai/xn-ptts
+
+NVIDIA Parakeet TDT 0.6B v3 (NVIDIA), CC BY 4.0
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+Core-ML-Konvertierung und Int8-v2-Variante von FluidInference:
+https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml
+https://creativecommons.org/licenses/by/4.0/
+
+FluidAudio (FluidInference), Apache 2.0
+https://github.com/FluidInference/FluidAudio

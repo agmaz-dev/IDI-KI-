@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useLeftPanel } from '@/hooks/useLeftPanel'
 import { cn } from '@/lib/utils'
 import {
@@ -48,7 +49,7 @@ const HeaderPage = memo(function HeaderPage({ children }: HeaderPageProps) {
               size="icon-sm"
               className='rounded-full relative z-50'
               onClick={() => setLeftPanel(!open)}
-              aria-label="Toggle sidebar"
+              aria-label={uiText("Toggle sidebar")}
             >
               <IconLayoutSidebar
                 className="text-muted-foreground relative size-4.5"

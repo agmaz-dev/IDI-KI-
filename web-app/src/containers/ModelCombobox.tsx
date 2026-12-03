@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { Input } from '@/components/ui/input'
@@ -425,7 +426,7 @@ export function ModelCombobox({
                 e.stopPropagation()
                 onRefresh()
               }}
-              aria-label="Refresh models"
+              aria-label={uiText("Refresh models")}
             >
               {loading ? (
                 <IconLoader2 className="size-4 animate-spin" />

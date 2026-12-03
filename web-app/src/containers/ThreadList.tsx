@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { Folder, Loader2, MoreHorizontal, Pencil, Trash2, X } from 'lucide-react'
 import { useThreads } from '@/hooks/useThreads'
 import { useIsThreadActive } from '@/hooks/useAppState'
@@ -135,7 +136,7 @@ const ThreadItem = memo(
           },
         })
 
-        toast.success(`Thread assigned to "${project.name}" successfully`)
+        toast.success(uiText("Thread assigned to \"{{name}}\" successfully", { name: project.name }))
       }
     }
 
@@ -185,7 +186,7 @@ const ThreadItem = memo(
               className={cn("hover:bg-sidebar-foreground/8", currentProjectId && 'mt-4 mr-2')}
             >
               <MoreHorizontal />
-              <span className="sr-only">More</span>
+              <span className="sr-only">{uiText("More")}</span>
             </SidebarMenuAction>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -241,12 +242,12 @@ const ThreadItem = memo(
                       },
                     })
                     toast.success(
-                      `Thread removed from "${projectName}" successfully`
+                      uiText("Thread removed from \"{{name}}\" successfully", { name: projectName })
                     )
                   }}
                 >
                   <X className="size-4" />
-                  <span>Remove from project</span>
+                  <span>{uiText("Remove from project")}</span>
                 </DropdownMenuItem>
               </>
             )}

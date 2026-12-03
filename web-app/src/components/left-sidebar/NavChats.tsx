@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -51,7 +52,7 @@ export function NavChats() {
           <DropdownMenuTrigger asChild>
             <SidebarGroupAction className="hover:bg-sidebar-foreground/8">
               <MoreHorizontal className="text-muted-foreground" />
-              <span className="sr-only">More</span>
+              <span className="sr-only">{uiText("More")}</span>
             </SidebarGroupAction>
           </DropdownMenuTrigger>
           <DropdownMenuContent side="right" align="start">

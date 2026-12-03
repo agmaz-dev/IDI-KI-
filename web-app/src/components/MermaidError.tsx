@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { memo } from 'react'
 
 interface MermaidErrorComponentProps {
@@ -16,9 +17,9 @@ function MermaidErrorComponent({
 }: MermaidErrorComponentProps) {
   return (
     <div className="flex flex-col items-center justify-center p-6 gap-3">
-      <img src="/images/jan-logo.png" alt="Jan Logo" className="h-12 w-12" />
+      <img src="/images/jan-logo.png" alt={uiText("Jan Logo")} className="h-12 w-12" />
       <p className="text-sm text-muted-foreground text-center">
-        Diagram error detected
+        {uiText("Diagram error detected") + ' '}
       </p>
       <p className="text-xs text-muted-foreground/60 text-center mt-1">
         {error}

@@ -4,6 +4,7 @@ import HeaderPage from '@/containers/HeaderPage'
 import { Card, CardItem } from '@/containers/Card'
 import { useAttachments } from '@/hooks/useAttachments'
 import type { SettingComponentProps } from '@janhq/core'
+import { uiText } from '@/i18n/uiText'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import { DynamicControllerSetting } from '@/containers/dynamicControllerSetting'
 import { useEffect, useState, useCallback, useRef } from 'react'
@@ -308,10 +309,10 @@ function AttachmentsSettings() {
           : undefined,
     }
 
-    const title = d.titleKey ? t(d.titleKey) : d.title
+    const title = d.titleKey ? t(d.titleKey) : uiText(d.title)
     const description = d.descriptionKey
       ? t(d.descriptionKey)
-      : d.description
+      : uiText(d.description)
 
     return (
       <CardItem
@@ -322,7 +323,7 @@ function AttachmentsSettings() {
           // `inert` takes the control out of the tab order and ignores key
           // presses, which the shared wrapper's pointer-events-none does not.
           // The tooltip sits on an outer element so it still receives hover.
-          <div title={disabledReason}>
+          <div title={disabledReason && uiText(disabledReason)}>
             <div inert={disabledReason ? true : undefined}>
               <DynamicControllerSetting
                 controllerType={d.controllerType}
@@ -348,7 +349,7 @@ function AttachmentsSettings() {
         <SettingsMenu />
         <div className="p-4 pt-0 w-full overflow-y-auto">
           <div className="flex flex-col justify-between gap-4 gap-y-3 w-full">
-            <Card title={t('common:attachments') || 'Attachments'}>
+            <Card title={t('common:attachments') || uiText("Attachments")}>
               {defs.filter((d) => d.key !== 'max_file_size_mb').map(renderDef)}
             </Card>
             <Card title={t('settings:attachments.limitsTitle')}>

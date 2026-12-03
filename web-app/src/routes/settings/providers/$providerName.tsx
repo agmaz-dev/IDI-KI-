@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { uiText } from '@/i18n/uiText'
 import { Card, CardItem } from '@/containers/Card'
 import HeaderPage from '@/containers/HeaderPage'
 import SettingsMenu from '@/containers/SettingsMenu'
@@ -761,7 +762,7 @@ function ProviderDetail() {
                   return (
                     <CardItem
                       key={settingIndex}
-                      title={setting.title}
+                      title={uiText(setting.title)}
                       className={cn(setting.key === 'device' && 'hidden')}
                       column={
                         setting.controller_type === 'input' &&
@@ -773,7 +774,7 @@ function ProviderDetail() {
                         <>
                           <RenderMarkdown
                             className="![>p]:text-muted-foreground select-none"
-                            content={setting.description}
+                            content={uiText(setting.description)}
                             components={{
                               p: ({ ...props }) => (
                                 <p {...props} className="mb-0!" />
@@ -895,8 +896,7 @@ function ProviderDetail() {
                           </div>
 
                           <div className="text-xs text-muted-foreground">
-                            Primary key is <span className="font-medium">#1</span>. Jan
-                            retries the next key only on{' '}
+                            {uiText("Primary key is") + ' '}<span className="font-medium">#1</span>{uiText(". Jan retries the next key only on")}{' '}
                             <span className="font-medium">401/403/429</span>.
                           </div>
 
@@ -1198,7 +1198,7 @@ function ProviderDetail() {
                               size={16}
                               className="animate-spin"
                             />
-                            Importing...
+                            {uiText("Importing...") + ' '}
                           </div>
                           <h1 className="font-medium line-clamp-1">
                             {importingModel}

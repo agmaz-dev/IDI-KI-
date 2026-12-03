@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { AvatarEmoji } from '@/containers/AvatarEmoji'
 import { IconUser } from '@tabler/icons-react'
@@ -42,7 +43,7 @@ export function AssistantsMenu({
               <IconUser size={18} className="text-muted-foreground" />
             )}
             <span>
-              {deletedAssistant.name || 'Unnamed Assistant'} (deleted)
+              {deletedAssistant.name || uiText('Unnamed Assistant')} {uiText('(deleted)')}
             </span>
             <span className="ml-auto text-xs text-muted-foreground">✓</span>
           </div>
@@ -59,7 +60,7 @@ export function AssistantsMenu({
       >
         <div className="flex items-center gap-2 w-full">
           <span className="text-muted-foreground">—</span>
-          <span>None</span>
+          <span>{uiText("None")}</span>
           {noSelectedAssistant && (
             <span className="ml-auto text-xs text-muted-foreground">✓</span>
           )}
@@ -88,7 +89,7 @@ export function AssistantsMenu({
                   imageClassName="w-4 h-4 object-contain"
                   textClassName="text-sm"
                 />
-                <span>{assistant.name || 'Unnamed Assistant'}</span>
+                <span>{assistant.name || uiText('Unnamed Assistant')}</span>
                 {isSelected && (
                   <span className="ml-auto text-xs text-muted-foreground">
                     ✓
@@ -100,7 +101,7 @@ export function AssistantsMenu({
         })
       ) : (
         <DropdownMenuItem disabled>
-          <span className="text-muted-foreground">No assistants available</span>
+          <span className="text-muted-foreground">{uiText("No assistants available")}</span>
         </DropdownMenuItem>
       )}
     </>

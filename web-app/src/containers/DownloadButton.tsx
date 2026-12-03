@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { useDownloadStore } from '@/hooks/useDownloadStore'
@@ -109,7 +110,7 @@ export function DownloadButtonPlaceholder({
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Button size="sm">View on HuggingFace</Button>
+          <Button size="sm">{uiText("View on HuggingFace")}</Button>
         </a>
       </div>
     )

@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { memo, useMemo, useState } from 'react'
 import { FileTextIcon, GlobeIcon, ChevronRightIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -134,7 +135,7 @@ const WebCitationItem = memo(({ c }: { c: WebCitation }) => {
             type="button"
             onClick={() => setExpanded((v) => !v)}
             className="text-muted-foreground"
-            aria-label="toggle snippet"
+            aria-label={uiText("toggle snippet")}
           >
             <ChevronRightIcon
               className={cn(
@@ -212,7 +213,7 @@ export const Citations = memo(
         {heading}
         {payload.query && (
           <span className="ml-2 normal-case font-normal text-muted-foreground/70">
-            for &ldquo;{payload.query}&rdquo;
+            {uiText("for &ldquo;")}{payload.query}&rdquo;
           </span>
         )}
       </h4>

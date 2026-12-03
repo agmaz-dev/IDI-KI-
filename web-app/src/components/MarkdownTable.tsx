@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useCallback, useRef, useState, type HTMLAttributes } from 'react'
 import { ClipboardCopy, Download, Check } from 'lucide-react'
 import {
@@ -113,31 +114,31 @@ export function MarkdownTable({
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              title="Export table"
-              aria-label="Export table"
+              title={uiText("Export table")}
+              aria-label={uiText("Export table")}
               className="inline-flex items-center gap-1 rounded-md p-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
             >
               {copied ? <Check size={14} /> : <Download size={14} />}
-              <span>Export</span>
+              <span>{uiText("Export")}</span>
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-[180px]">
             <DropdownMenuItem onSelect={() => copy('markdown')}>
               <ClipboardCopy size={14} />
-              Copy as Markdown
+              {uiText("Copy as Markdown") + ' '}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => copy('csv')}>
               <ClipboardCopy size={14} />
-              Copy as CSV
+              {uiText("Copy as CSV") + ' '}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => download('markdown')}>
               <Download size={14} />
-              Download .md
+              {uiText("Download .md") + ' '}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => download('csv')}>
               <Download size={14} />
-              Download .csv
+              {uiText("Download .csv") + ' '}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

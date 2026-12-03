@@ -79,7 +79,7 @@ describe('Chat speech controls', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'chat:speech.start' }))
     const stopButton = await screen.findByRole('button', { name: 'chat:speech.stop' })
-    expect(invoke).toHaveBeenCalledExactlyOnceWith('speech_warm_voxtral')
+    expect(invoke).toHaveBeenCalledExactlyOnceWith('speech_warm_dictation')
     fireEvent.click(stopButton)
 
     expect(stopTrack).toHaveBeenCalled()

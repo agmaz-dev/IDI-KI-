@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { ServiceHub } from '@/services'
 import { Attachment } from '@/types/attachment'
 import { toast } from 'sonner'
@@ -243,7 +244,7 @@ export const processAttachmentsForSend = async (
         console.error(`Failed to ingest image ${img.name}:`, err)
         notifyUpdate(img.name, 'error')
         const desc = formatAttachmentError(err)
-        toast.error('Failed to ingest image attachment', { description: desc })
+        toast.error(uiText("Failed to ingest image attachment"), { description: desc })
         throw err instanceof Error ? err : new Error(desc)
       }
     }
@@ -363,7 +364,7 @@ export const processAttachmentsForSend = async (
       console.error(`Failed to ingest ${doc.name}:`, err)
       notifyUpdate(doc.name, 'error')
       const desc = formatAttachmentError(err)
-      toast.error('Failed to index attachments', { description: desc })
+      toast.error(uiText("Failed to index attachments"), { description: desc })
       throw err instanceof Error ? err : new Error(desc)
     }
   }

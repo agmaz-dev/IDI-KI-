@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { createFileRoute } from '@tanstack/react-router'
 import { route } from '@/constants/routes'
 import SettingsMenu from '@/containers/SettingsMenu'
@@ -151,7 +152,7 @@ function ModelProviders() {
                           {getProviderTitle(provider.provider)}
                         </h3>
                         <p className="text-xs text-muted-foreground mt-1">
-                          {provider.models.length} Models
+                          {provider.models.length} {uiText("Models") + ' '}
                         </p>
                       </div>
                     </div>

@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { createFileRoute, useParams } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
 
@@ -104,7 +105,7 @@ function ProjectPageContent() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon-xs">
                   <MoreHorizontal className="size-4" />
-                  <span className="sr-only">More options</span>
+                  <span className="sr-only">{uiText("More options")}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -145,7 +146,7 @@ function ProjectPageContent() {
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon-xs">
                       <MoreHorizontal className="size-4" />
-                      <span className="sr-only">More options</span>
+                      <span className="sr-only">{uiText("More options")}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent side="right" align="start">

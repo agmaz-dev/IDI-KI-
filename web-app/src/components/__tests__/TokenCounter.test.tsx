@@ -149,8 +149,8 @@ describe('TokenCounter', () => {
     mockTokens({ tokenCount: 500, maxTokens: 1000 })
     render(<TokenCounter />)
     const tooltipContent = screen.getByTestId('tooltip-content')
-    expect(tooltipContent.textContent).toContain('Used')
-    expect(tooltipContent.textContent).toContain('Remaining')
+    expect(tooltipContent.textContent).toContain('Belegt')
+    expect(tooltipContent.textContent).toContain('Verfügbar')
   })
 
   it('shows Context window header', () => {
@@ -158,7 +158,7 @@ describe('TokenCounter', () => {
     render(<TokenCounter />)
     expect(
       screen.getByTestId('tooltip-content').textContent
-    ).toContain('Context window')
+    ).toContain('Kontextfenster')
   })
 
   it('shows correct remaining tokens', () => {
@@ -172,8 +172,8 @@ describe('TokenCounter', () => {
     mockTokens({ tokenCount: 1500, maxTokens: 1000 })
     const { container } = render(<TokenCounter />)
     const tooltipContent = screen.getByTestId('tooltip-content')
-    expect(tooltipContent.textContent).toContain('Remaining')
-    expect(tooltipContent.textContent).toMatch(/Remaining\s*0/)
+    expect(tooltipContent.textContent).toContain('Verfügbar')
+    expect(tooltipContent.textContent).toMatch(/Verfügbar\s*0/)
   })
 
   it('shows the overflow note and failing-request numbers when isOverflow', () => {

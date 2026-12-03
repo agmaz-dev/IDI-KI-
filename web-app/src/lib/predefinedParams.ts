@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 /**
  * Sampling-parameter schema.
  *
@@ -70,17 +71,17 @@ export interface ParamDef {
 export const paramsSettings: Record<string, ParamDef> = {
   stream: {
     key: 'stream',
-    title: 'Stream',
-    description: 'Enables real-time response streaming.',
+    title: uiText("Stream"),
+    description: uiText("Enables real-time response streaming."),
     value: true,
     controllerType: 'checkbox',
     capability: 'core',
   },
   max_context_tokens: {
     key: 'max_context_tokens',
-    title: 'Max Context Tokens',
+    title: uiText("Max Context Tokens"),
     description:
-      'Total token budget (input + output). Older messages are trimmed/compacted to stay within this. 0 disables trimming.',
+      uiText("Total token budget (input + output). Older messages are trimmed/compacted to stay within this. 0 disables trimming."),
     value: 0,
     controllerType: 'input',
     controllerProps: { min: 0, step: 1 },
@@ -88,9 +89,9 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   max_output_tokens: {
     key: 'max_output_tokens',
-    title: 'Max Output Tokens',
+    title: uiText("Max Output Tokens"),
     description:
-      'Maximum tokens the model may generate in one reply. Sent as max_tokens to OpenAI-compatible APIs.',
+      uiText("Maximum tokens the model may generate in one reply. Sent as max_tokens to OpenAI-compatible APIs."),
     value: 2048,
     controllerType: 'input',
     controllerProps: { min: 0, step: 1 },
@@ -98,9 +99,9 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   auto_compact: {
     key: 'auto_compact',
-    title: 'Auto Compact',
+    title: uiText("Auto Compact"),
     description:
-      'When context limit is reached, summarize older messages instead of dropping them. Requires Max Context Tokens to be set.',
+      uiText("When context limit is reached, summarize older messages instead of dropping them. Requires Max Context Tokens to be set."),
     value: false,
     controllerType: 'checkbox',
     capability: 'client_only',
@@ -108,18 +109,18 @@ export const paramsSettings: Record<string, ParamDef> = {
   temperature: {
     key: 'temperature',
     title: 'Temperature',
-    description: 'Controls response randomness.',
+    description: uiText("Controls response randomness."),
     value: 0.8,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 2, step: 0.05, warnAbove: 1.5 },
     capability: 'core',
-    effectHint: 'Higher = more varied; 0 = deterministic.',
+    effectHint: uiText("Higher = more varied; 0 = deterministic."),
   },
   top_p: {
     key: 'top_p',
     title: 'Top P',
     description:
-      'Nucleus sampling threshold. Higher values allow more diverse word choices.',
+      uiText("Nucleus sampling threshold. Higher values allow more diverse word choices."),
     value: 0.95,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 1, step: 0.01 },
@@ -134,7 +135,7 @@ export const paramsSettings: Record<string, ParamDef> = {
   top_k: {
     key: 'top_k',
     title: 'Top K',
-    description: 'Sample from the top K most likely tokens. 0 = disabled.',
+    description: uiText("Sample from the top K most likely tokens. 0 = disabled."),
     value: 40,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 200, step: 1 },
@@ -149,7 +150,7 @@ export const paramsSettings: Record<string, ParamDef> = {
   min_p: {
     key: 'min_p',
     title: 'Min P',
-    description: 'Minimum relative probability for a token to be considered.',
+    description: uiText("Minimum relative probability for a token to be considered."),
     value: 0.05,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 1, step: 0.01 },
@@ -159,8 +160,8 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   frequency_penalty: {
     key: 'frequency_penalty',
-    title: 'Frequency Penalty',
-    description: 'Reduces word repetition based on prior frequency.',
+    title: uiText("Frequency Penalty"),
+    description: uiText("Reduces word repetition based on prior frequency."),
     value: 0,
     controllerType: 'slider',
     controllerProps: { min: -2, max: 2, step: 0.05, warnAbove: 1.5 },
@@ -168,8 +169,8 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   presence_penalty: {
     key: 'presence_penalty',
-    title: 'Presence Penalty',
-    description: 'Encourages the model to introduce new topics.',
+    title: uiText("Presence Penalty"),
+    description: uiText("Encourages the model to introduce new topics."),
     value: 0,
     controllerType: 'slider',
     controllerProps: { min: -2, max: 2, step: 0.05, warnAbove: 1.5 },
@@ -177,9 +178,9 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   repeat_penalty: {
     key: 'repeat_penalty',
-    title: 'Repeat Penalty',
+    title: uiText("Repeat Penalty"),
     description:
-      'llama.cpp-style multiplicative penalty for repeated tokens. 1.0 = disabled.',
+      uiText("llama.cpp-style multiplicative penalty for repeated tokens. 1.0 = disabled."),
     value: 1.0,
     controllerType: 'slider',
     controllerProps: { min: 1, max: 2, step: 0.01, warnAbove: 1.3 },
@@ -188,7 +189,7 @@ export const paramsSettings: Record<string, ParamDef> = {
   mirostat: {
     key: 'mirostat',
     title: 'Mirostat',
-    description: 'Adaptive perplexity-targeting sampler.',
+    description: uiText("Adaptive perplexity-targeting sampler."),
     value: 0,
     controllerType: 'dropdown',
     controllerProps: {
@@ -199,12 +200,12 @@ export const paramsSettings: Record<string, ParamDef> = {
       ],
     },
     capability: 'mirostat',
-    effectHint: 'When enabled, overrides Top K / Top P / Min P.',
+    effectHint: uiText("When enabled, overrides Top K / Top P / Min P."),
   },
   mirostat_tau: {
     key: 'mirostat_tau',
     title: 'Mirostat Tau',
-    description: 'Target entropy. Lower = more focused.',
+    description: uiText("Target entropy. Lower = more focused."),
     value: 5.0,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 10, step: 0.1 },
@@ -215,7 +216,7 @@ export const paramsSettings: Record<string, ParamDef> = {
   mirostat_eta: {
     key: 'mirostat_eta',
     title: 'Mirostat Eta',
-    description: 'Mirostat learning rate.',
+    description: uiText("Mirostat learning rate."),
     value: 0.1,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 1, step: 0.01 },
@@ -225,9 +226,9 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   grammar: {
     key: 'grammar',
-    title: 'Grammar (GBNF)',
+    title: uiText("Grammar (GBNF)"),
     description:
-      'GBNF grammar to constrain generations. Ignored while tools are enabled, and takes precedence over JSON Schema.',
+      uiText("GBNF grammar to constrain generations. Ignored while tools are enabled, and takes precedence over JSON Schema."),
     value: '',
     controllerType: 'textarea',
     controllerProps: { rows: 4, placeholder: 'root ::= ...' },
@@ -237,7 +238,7 @@ export const paramsSettings: Record<string, ParamDef> = {
     key: 'json_schema',
     title: 'JSON Schema',
     description:
-      'JSON schema constraining the output to valid JSON. Ignored if a grammar is also set.',
+      uiText("JSON schema constraining the output to valid JSON. Ignored if a grammar is also set."),
     value: '',
     controllerType: 'textarea',
     controllerProps: { rows: 4, placeholder: '{"type":"object", ...}' },
@@ -245,8 +246,8 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   typical_p: {
     key: 'typical_p',
-    title: 'Typical P',
-    description: 'Locally-typical sampling. 1.0 = disabled.',
+    title: uiText("Typical P"),
+    description: uiText("Locally-typical sampling. 1.0 = disabled."),
     value: 1.0,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 1, step: 0.01 },
@@ -255,7 +256,7 @@ export const paramsSettings: Record<string, ParamDef> = {
   top_n_sigma: {
     key: 'top_n_sigma',
     title: 'Top N Sigma',
-    description: 'Filter by standard deviations above the max logit. -1 = off.',
+    description: uiText("Filter by standard deviations above the max logit. -1 = off."),
     value: -1.0,
     controllerType: 'slider',
     controllerProps: { min: -1, max: 10, step: 0.1 },
@@ -263,9 +264,9 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   dynatemp_range: {
     key: 'dynatemp_range',
-    title: 'Dynamic Temperature Range',
+    title: uiText("Dynamic Temperature Range"),
     description:
-      'Effective temperature is sampled in [temperature - range, temperature + range]. 0 = off.',
+      uiText("Effective temperature is sampled in [temperature - range, temperature + range]. 0 = off."),
     value: 0.0,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 2, step: 0.05 },
@@ -273,8 +274,8 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   dynatemp_exp: {
     key: 'dynatemp_exp',
-    title: 'Dynamic Temperature Exponent',
-    description: 'Shapes the temperature distribution within the range.',
+    title: uiText("Dynamic Temperature Exponent"),
+    description: uiText("Shapes the temperature distribution within the range."),
     value: 1.0,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 5, step: 0.1 },
@@ -284,8 +285,8 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   xtc_probability: {
     key: 'xtc_probability',
-    title: 'XTC Probability',
-    description: 'Probability of activating the Exclude-Top-Choices sampler.',
+    title: uiText("XTC Probability"),
+    description: uiText("Probability of activating the Exclude-Top-Choices sampler."),
     value: 0.0,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 1, step: 0.01 },
@@ -293,8 +294,8 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   xtc_threshold: {
     key: 'xtc_threshold',
-    title: 'XTC Threshold',
-    description: 'Minimum token probability to be eligible for XTC exclusion.',
+    title: uiText("XTC Threshold"),
+    description: uiText("Minimum token probability to be eligible for XTC exclusion."),
     value: 0.1,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 1, step: 0.01 },
@@ -304,9 +305,9 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   dry_multiplier: {
     key: 'dry_multiplier',
-    title: 'DRY Multiplier',
+    title: uiText("DRY Multiplier"),
     description:
-      "Don't-Repeat-Yourself penalty multiplier. 0 = disabled.",
+      uiText("Don't-Repeat-Yourself penalty multiplier. 0 = disabled."),
     value: 0.0,
     controllerType: 'slider',
     controllerProps: { min: 0, max: 5, step: 0.1 },
@@ -314,8 +315,8 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   dry_base: {
     key: 'dry_base',
-    title: 'DRY Base',
-    description: 'Exponential base for penalty growth.',
+    title: uiText("DRY Base"),
+    description: uiText("Exponential base for penalty growth."),
     value: 1.75,
     controllerType: 'slider',
     controllerProps: { min: 1, max: 4, step: 0.05 },
@@ -325,8 +326,8 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   dry_allowed_length: {
     key: 'dry_allowed_length',
-    title: 'DRY Allowed Length',
-    description: 'Minimum repeated-sequence length before DRY engages.',
+    title: uiText("DRY Allowed Length"),
+    description: uiText("Minimum repeated-sequence length before DRY engages."),
     value: 2,
     controllerType: 'slider',
     controllerProps: { min: 1, max: 20, step: 1 },
@@ -336,10 +337,10 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   dry_penalty_last_n: {
     key: 'dry_penalty_last_n',
-    title: 'DRY Penalty Window',
+    title: uiText("DRY Penalty Window"),
     // Upstream throws on a negative window rather than clamping, so the old
     // -1 default made merely enabling this param fail every request.
-    description: 'Recent-token window DRY scans. 0 = off.',
+    description: uiText("Recent-token window DRY scans. 0 = off."),
     value: 64,
     controllerType: 'input',
     controllerProps: { min: 0, step: 1 },
@@ -349,17 +350,17 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   ignore_eos: {
     key: 'ignore_eos',
-    title: 'Ignore EOS',
-    description: 'Continue past the end-of-sequence token.',
+    title: uiText("Ignore EOS"),
+    description: uiText("Continue past the end-of-sequence token."),
     value: false,
     controllerType: 'checkbox',
     capability: 'ignore_eos',
   },
   repeat_last_n: {
     key: 'repeat_last_n',
-    title: 'Repeat Last N',
+    title: uiText("Repeat Last N"),
     description:
-      'Number of recent tokens considered for the repeat penalty. 0 = disabled.',
+      uiText("Number of recent tokens considered for the repeat penalty. 0 = disabled."),
     value: 64,
     controllerType: 'input',
     controllerProps: { min: 0, step: 1 },
@@ -367,9 +368,9 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   samplers: {
     key: 'samplers',
-    title: 'Sampler Order',
+    title: uiText("Sampler Order"),
     description:
-      'Order in which samplers are applied, comma-separated (e.g. "top_k,typ_p,top_p,min_p,xtc,temperature"). Empty = server default order.',
+      uiText("Order in which samplers are applied, comma-separated (e.g. \"top_k,typ_p,top_p,min_p,xtc,temperature\"). Empty = server default order."),
     value: '',
     controllerType: 'input',
     controllerProps: { placeholder: 'top_k,typ_p,top_p,min_p,xtc,temperature' },
@@ -377,17 +378,17 @@ export const paramsSettings: Record<string, ParamDef> = {
   },
   backend_sampling: {
     key: 'backend_sampling',
-    title: 'Backend Sampling',
-    description: 'Use the model backend\'s own sampler instead of llama.cpp\'s.',
+    title: uiText("Backend Sampling"),
+    description: uiText("Use the model backend's own sampler instead of llama.cpp's."),
     value: false,
     controllerType: 'checkbox',
     capability: 'backend_sampling',
   },
   thinking_budget_tokens: {
     key: 'thinking_budget_tokens',
-    title: 'Thinking Budget',
+    title: uiText("Thinking Budget"),
     description:
-      'Maximum tokens the model may spend on reasoning before being forced to answer. -1 = unlimited.',
+      uiText("Maximum tokens the model may spend on reasoning before being forced to answer. -1 = unlimited."),
     value: -1,
     controllerType: 'input',
     controllerProps: { min: -1, step: 1 },
@@ -495,7 +496,7 @@ export const paramGroups: ParamGroup[] = [
     id: 'mirostat',
     title: 'Mirostat',
     description:
-      'Adaptive perplexity-targeting sampler. Overrides Top K / Top P / Min P.',
+      uiText("Adaptive perplexity-targeting sampler. Overrides Top K / Top P / Min P."),
     members: ['mirostat', 'mirostat_tau', 'mirostat_eta'],
     triggerKey: 'mirostat',
     triggerValue: 1,
@@ -504,7 +505,7 @@ export const paramGroups: ParamGroup[] = [
   {
     id: 'dry',
     title: 'DRY',
-    description: "Don't-Repeat-Yourself penalty for long repeated sequences.",
+    description: uiText("Don't-Repeat-Yourself penalty for long repeated sequences."),
     members: [
       'dry_multiplier',
       'dry_base',
@@ -519,7 +520,7 @@ export const paramGroups: ParamGroup[] = [
     id: 'xtc',
     title: 'XTC',
     description:
-      'Exclude-Top-Choices sampler — probabilistically removes high-prob tokens.',
+      uiText("Exclude-Top-Choices sampler — probabilistically removes high-prob tokens."),
     members: ['xtc_probability', 'xtc_threshold'],
     triggerKey: 'xtc_probability',
     triggerValue: 0.1,
@@ -527,8 +528,8 @@ export const paramGroups: ParamGroup[] = [
   },
   {
     id: 'dynatemp',
-    title: 'Dynamic Temperature',
-    description: 'Sample the effective temperature from a range around the base.',
+    title: uiText("Dynamic Temperature"),
+    description: uiText("Sample the effective temperature from a range around the base."),
     members: ['dynatemp_range', 'dynatemp_exp'],
     triggerKey: 'dynatemp_range',
     triggerValue: 0.5,
@@ -578,7 +579,7 @@ export const paramCategories: CategoryDef[] = [
   },
   {
     id: 'output',
-    title: 'Output control',
+    title: uiText("Output control"),
     paramKeys: [
       'stream',
       'json_schema',
@@ -592,7 +593,7 @@ export const paramCategories: CategoryDef[] = [
   },
   {
     id: 'advanced',
-    title: 'Advanced samplers',
+    title: uiText("Advanced samplers"),
     paramKeys: ['typical_p', 'top_n_sigma', 'samplers', 'backend_sampling'],
     groupIds: ['mirostat', 'dry', 'xtc', 'dynatemp'],
   },

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { uiText } from '@/i18n/uiText'
 import { memo, useState, useCallback, useEffect, useMemo } from 'react'
 import type { UIMessage, ChatStatus } from 'ai'
 import { RenderMarkdown } from './RenderMarkdown'
@@ -421,7 +422,7 @@ export const MessageItem = memo(
               <div className="relative">
                 <img
                   src={part.url}
-                  alt={part.filename || 'Uploaded attachment'}
+                  alt={part.filename || uiText('Uploaded attachment')}
                   className="size-20 rounded-lg object-cover border cursor-pointer"
                   onClick={() =>
                     setPreviewImage({ url: part.url!, filename: part.filename })
@@ -438,7 +439,7 @@ export const MessageItem = memo(
           <div key={`${message.id}-${partIndex}`} className="my-2">
             <img
               src={part.url}
-              alt={part.filename || 'Generated image'}
+              alt={part.filename || uiText('Generated image')}
               className="max-w-full rounded-md cursor-pointer"
               onClick={() =>
                 setPreviewImage({ url: part.url!, filename: part.filename })
@@ -524,7 +525,7 @@ export const MessageItem = memo(
             className="hover:text-foreground disabled:opacity-40"
             disabled={versionInfo.index <= 1}
             onClick={() => onSwitchVersion(message.id, -1)}
-            title="Previous version"
+            title={uiText("Previous version")}
           >
             <IconChevronLeft size={14} />
           </button>
@@ -537,7 +538,7 @@ export const MessageItem = memo(
             className="hover:text-foreground disabled:opacity-40"
             disabled={versionInfo.index >= versionInfo.count}
             onClick={() => onSwitchVersion(message.id, 1)}
-            title="Next version"
+            title={uiText("Next version")}
           >
             <IconChevronRight size={14} />
           </button>
@@ -752,7 +753,7 @@ export const MessageItem = memo(
           >
             <img
               src={previewImage.url}
-              alt={previewImage.filename || 'Preview'}
+              alt={previewImage.filename || uiText("Preview")}
               className="max-h-[90vh] max-w-[90vw] object-contain"
               onClick={(e) => e.stopPropagation()}
             />

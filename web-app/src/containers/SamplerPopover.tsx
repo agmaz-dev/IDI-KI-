@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useMemo } from 'react'
 import {
   IconAdjustmentsHorizontal,
@@ -166,7 +167,7 @@ export function SamplerPopover({
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Sampling parameters"
+              aria-label={uiText("Sampling parameters")}
               className="relative"
               disabled={assistantsLoading}
             >
@@ -207,7 +208,7 @@ export function SamplerPopover({
           <div className="flex items-center gap-1 shrink-0">
             {hasOverrides && (
               <Button variant="ghost" size="sm" onClick={handleResetAll}>
-                Reset all
+                {uiText("Reset all") + ' '}
               </Button>
             )}
             <Tooltip>
@@ -219,7 +220,7 @@ export function SamplerPopover({
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>Open assistant settings</p>
+                <p>{uiText("Open assistant settings")}</p>
               </TooltipContent>
             </Tooltip>
           </div>
@@ -240,7 +241,7 @@ export function SamplerPopover({
           </div>
         ) : (
           <div className="text-xs text-muted-foreground px-4 py-3">
-            Pick an assistant above to configure sampling.
+            {uiText("Pick an assistant above to configure sampling.") + ' '}
           </div>
         )}
       </PopoverContent>

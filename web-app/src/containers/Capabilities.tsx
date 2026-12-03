@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import {
   Tooltip,
   TooltipContent,
@@ -65,9 +66,9 @@ const Capabilities = memo(function Capabilities({ capabilities }: CapabilitiesPr
                   <TooltipContent>
                     <p>
                       {capability === 'web_search'
-                        ? 'Web Search'
+                        ? uiText("Web Search")
                         : capability === 'embeddings'
-                          ? 'Embedding Model (for RAG/vectors, not chat)'
+                          ? uiText("Embedding Model (for RAG/vectors, not chat)")
                           : capability}
                     </p>
                   </TooltipContent>

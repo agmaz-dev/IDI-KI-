@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { route } from '@/constants/routes'
@@ -164,8 +165,8 @@ export const MlxModelDownloadAction = memo(({ model }: { model: CatalogModel }) 
     } catch (error) {
       console.error('Error downloading MLX model:', error)
       removeLocalDownloadingModel(modelId)
-      toast.error('Failed to download MLX model', {
-        description: error instanceof Error ? error.message : 'Unknown error',
+      toast.error(uiText("Failed to download MLX model"), {
+        description: error instanceof Error ? error.message : uiText('Unknown error'),
       })
     }
   }, [serviceHub, model, huggingfaceToken, addLocalDownloadingModel, removeLocalDownloadingModel, modelId, modelName])

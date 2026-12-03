@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import {
   Dialog,
   DialogContent,
@@ -25,7 +26,7 @@ export default function AttachmentIngestionDialog() {
             {t('common:attachmentsIngestion.title')}
             {totalCount > 1 && (
               <span className="text-sm font-normal text-muted-foreground ml-2">
-                ({currentIndex + 1} of {totalCount})
+                ({currentIndex + 1} {' '}{uiText("of")}{' '}{totalCount})
               </span>
             )}
           </DialogTitle>

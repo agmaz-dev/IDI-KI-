@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useState, useEffect } from 'react'
 import {
   Dialog,
@@ -390,7 +391,7 @@ export default function AddEditMCPServer({
                 'size-6 cursor-pointer flex items-center justify-center rounded hover:bg-secondary transition-all duration-200 ease-in-out',
                 isToggled && 'bg-secondary text-primary'
               )}
-              title="Add server by JSON"
+              title={uiText("Add server by JSON")}
               onClick={() => setIsToggled(!isToggled)}
             >
               <IconCodeDots className="h-5 w-5 cursor-pointer transition-colors duration-200" />
@@ -449,7 +450,7 @@ export default function AddEditMCPServer({
 
             <div className="space-y-2">
               <label className="text-sm mb-2 inline-block">
-                Transport Type
+                {uiText("Transport Type") + ' '}
               </label>
               <RadioGroup
                 value={transportType}
@@ -505,7 +506,7 @@ export default function AddEditMCPServer({
                 <Input
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  placeholder="Enter URL"
+                  placeholder={uiText("Enter URL")}
                 />
               </div>
             )}
@@ -605,7 +606,7 @@ export default function AddEditMCPServer({
               <>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-sm">Headers</label>
+                    <label className="text-sm">{uiText("Headers")}</label>
                     <div
                       className="size-6 cursor-pointer flex items-center justify-center rounded hover:bg-secondary transition-all duration-200 ease-in-out"
                       onClick={handleAddHeader}
@@ -624,7 +625,7 @@ export default function AddEditMCPServer({
                         onChange={(e) =>
                           handleHeaderKeyChange(index, e.target.value)
                         }
-                        placeholder="Header name"
+                        placeholder={uiText("Header name")}
                         className="flex-1"
                       />
                       <Input
@@ -632,7 +633,7 @@ export default function AddEditMCPServer({
                         onChange={(e) =>
                           handleHeaderValueChange(index, e.target.value)
                         }
-                        placeholder="Header value"
+                        placeholder={uiText("Header value")}
                         className="flex-1"
                       />
                       {headerKeys.length > 1 && (
@@ -649,12 +650,12 @@ export default function AddEditMCPServer({
 
                 <div className="space-y-2">
                   <label className="text-sm mb-2 inline-block">
-                    Timeout (seconds)
+                    {uiText("Timeout (seconds)") + ' '}
                   </label>
                   <Input
                     value={timeout}
                     onChange={(e) => setTimeout(e.target.value)}
-                    placeholder="Enter timeout in seconds"
+                    placeholder={uiText("Enter timeout in seconds")}
                     type="number"
                   />
                 </div>

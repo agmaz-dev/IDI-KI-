@@ -47,7 +47,7 @@ describe('SecurityConfigDialog', () => {
 
   it('does not render content when closed', () => {
     render(<SecurityConfigDialog isOpen={false} onClose={vi.fn()} />)
-    expect(screen.queryByText('Security Settings')).not.toBeInTheDocument()
+    expect(screen.queryByText('Sicherheitseinstellungen')).not.toBeInTheDocument()
   })
 
   it('fetches status on open and renders the auth tab', async () => {
@@ -56,8 +56,8 @@ describe('SecurityConfigDialog', () => {
     await waitFor(() =>
       expect(hoisted.invoke).toHaveBeenCalledWith('security_get_status')
     )
-    expect(await screen.findByText('Security Settings')).toBeInTheDocument()
-    expect(await screen.findByText('Current Status')).toBeInTheDocument()
+    expect(await screen.findByText('Sicherheitseinstellungen')).toBeInTheDocument()
+    expect(await screen.findByText('Aktueller Status')).toBeInTheDocument()
   })
 
   it('shows an error toast if status fetch fails', async () => {
@@ -65,7 +65,7 @@ describe('SecurityConfigDialog', () => {
     render(<SecurityConfigDialog isOpen={true} onClose={vi.fn()} />)
     await waitFor(() =>
       expect(hoisted.toast.error).toHaveBeenCalledWith(
-        'Failed to load security settings'
+        'Sicherheitskonfiguration konnte nicht geladen werden'
       )
     )
   })
@@ -74,7 +74,7 @@ describe('SecurityConfigDialog', () => {
     setInvokeMap({ security_get_status: statusNone })
     const onClose = vi.fn()
     render(<SecurityConfigDialog isOpen={true} onClose={onClose} />)
-    const closeBtns = await screen.findAllByText('Close')
+    const closeBtns = await screen.findAllByText('Schließen')
     // The visible footer button is the non-sr-only one; click the last.
     fireEvent.click(closeBtns[closeBtns.length - 1])
     expect(onClose).toHaveBeenCalled()
@@ -95,8 +95,8 @@ describe('SecurityConfigDialog', () => {
       ],
     })
     render(<SecurityConfigDialog isOpen={true} onClose={vi.fn()} />)
-    await screen.findByText('Security Settings')
-    fireEvent.click(await screen.findByRole('button', { name: /devices/i }))
+    await screen.findByText('Sicherheitseinstellungen')
+    fireEvent.click(await screen.findByRole('button', { name: /geräte/i }))
     await waitFor(() =>
       expect(hoisted.invoke).toHaveBeenCalledWith('security_get_devices')
     )
@@ -109,14 +109,14 @@ describe('SecurityConfigDialog', () => {
       security_get_logs: [],
     })
     render(<SecurityConfigDialog isOpen={true} onClose={vi.fn()} />)
-    await screen.findByText('Security Settings')
-    fireEvent.click(await screen.findByRole('button', { name: /logs/i }))
+    await screen.findByText('Sicherheitseinstellungen')
+    fireEvent.click(await screen.findByRole('button', { name: /protokolle/i }))
     await waitFor(() =>
       expect(hoisted.invoke).toHaveBeenCalledWith('security_get_logs', {
         limit: 100,
       })
     )
-    expect(await screen.findByText('No access logs')).toBeInTheDocument()
+    expect(await screen.findByText('Keine Zugriffslogs')).toBeInTheDocument()
   })
 
   it('generates a new token via the auth tab', async () => {
@@ -125,14 +125,14 @@ describe('SecurityConfigDialog', () => {
       security_generate_token: 'abcdef1234567890',
     })
     render(<SecurityConfigDialog isOpen={true} onClose={vi.fn()} />)
-    const genBtn = await screen.findByText('Generate New Token')
+    const genBtn = await screen.findByText('Neues Token generieren')
     fireEvent.click(genBtn)
     await waitFor(() =>
       expect(hoisted.invoke).toHaveBeenCalledWith('security_generate_token')
     )
     await waitFor(() =>
       expect(hoisted.toast.success).toHaveBeenCalledWith(
-        'New access token generated'
+        'Neuer Zugriffstoken generiert'
       )
     )
   })
@@ -142,15 +142,15 @@ describe('SecurityConfigDialog', () => {
       security_get_status: { ...statusNone, auth_mode: 'password' },
     })
     render(<SecurityConfigDialog isOpen={true} onClose={vi.fn()} />)
-    await screen.findAllByText('Set Password')
-    const pw = screen.getByPlaceholderText('Enter password')
-    const confirm = screen.getByPlaceholderText('Confirm password')
+    await screen.findAllByText('Passwort festlegen')
+    const pw = screen.getByPlaceholderText('Passwort eingeben')
+    const confirm = screen.getByPlaceholderText('Passwort bestätigen')
     fireEvent.change(pw, { target: { value: 'longenough' } })
     fireEvent.change(confirm, { target: { value: 'different' } })
     // Inline message renders
-    expect(screen.getByText('Passwords do not match')).toBeInTheDocument()
+    expect(screen.getByText('Passwörter stimmen nicht überein')).toBeInTheDocument()
     // Save button disabled due to mismatch
-    const setBtns = screen.getAllByText('Set Password')
+    const setBtns = screen.getAllByText('Passwort festlegen')
     const btn = setBtns
       .map((el) => el.closest('button'))
       .find((b): b is HTMLButtonElement => !!b)!
@@ -163,11 +163,11 @@ describe('SecurityConfigDialog', () => {
       security_set_password: undefined,
     })
     render(<SecurityConfigDialog isOpen={true} onClose={vi.fn()} />)
-    const pw = await screen.findByPlaceholderText('Enter password')
-    const confirm = screen.getByPlaceholderText('Confirm password')
+    const pw = await screen.findByPlaceholderText('Passwort eingeben')
+    const confirm = screen.getByPlaceholderText('Passwort bestätigen')
     fireEvent.change(pw, { target: { value: 'longenough' } })
     fireEvent.change(confirm, { target: { value: 'longenough' } })
-    const setBtns = screen.getAllByText('Set Password')
+    const setBtns = screen.getAllByText('Passwort festlegen')
     const btn = setBtns
       .map((el) => el.closest('button'))
       .find((b): b is HTMLButtonElement => !!b)!
@@ -186,9 +186,9 @@ describe('SecurityConfigDialog', () => {
       security_set_require_pairing: undefined,
     })
     render(<SecurityConfigDialog isOpen={true} onClose={vi.fn()} />)
-    await screen.findByText('Security Settings')
-    fireEvent.click(await screen.findByRole('button', { name: /devices/i }))
-    await screen.findByText('Require Device Pairing')
+    await screen.findByText('Sicherheitseinstellungen')
+    fireEvent.click(await screen.findByRole('button', { name: /geräte/i }))
+    await screen.findByText('Geräte-Pairing erforderlich')
     // Radix Switch exposes role="switch"
     const sw = screen.getByRole('switch')
     fireEvent.click(sw)

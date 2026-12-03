@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useEffect, useRef } from 'react'
 import { IconChevronDown, IconUser } from '@tabler/icons-react'
 import {
@@ -91,7 +92,7 @@ export function AssistantSwitcher({
               variant="ghost"
               size="sm"
               className="h-7 px-2 gap-1 min-w-0"
-              aria-label="Switch assistant"
+              aria-label={uiText("Switch assistant")}
             >
               {activeAssistant?.avatar ? (
                 <AvatarEmoji
@@ -110,7 +111,7 @@ export function AssistantSwitcher({
           </DropdownMenuTrigger>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Switch assistant ({shortcutHint})</p>
+          <p>{uiText("Switch assistant (")}{shortcutHint})</p>
         </TooltipContent>
       </Tooltip>
       <DropdownMenuContent align="start" className="max-h-64 overflow-y-auto">

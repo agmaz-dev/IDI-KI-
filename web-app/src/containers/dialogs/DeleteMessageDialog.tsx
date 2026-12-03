@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useState, useRef } from 'react'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import {
@@ -64,8 +65,7 @@ export function DeleteMessageDialog({ onDelete }: DeleteMessageDialogProps) {
         <DialogHeader>
           <DialogTitle>{t('common:deleteMessage')}</DialogTitle>
           <DialogDescription>
-            Are you sure you want to delete this message? This action cannot be
-            undone.
+            {uiText("Are you sure you want to delete this message? This action cannot be undone.") + ' '}
           </DialogDescription>
           <DialogFooter className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
             <DialogClose asChild>

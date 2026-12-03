@@ -63,5 +63,26 @@
     "generationFailed": "Generation failed",
     "stopGenerating": "Stop generating",
     "clearQueued": "Clear {{count}} queued message(s)"
+  },
+  "controls": {
+    "addFiles": "Add documents or files",
+    "indexing": "Indexing documents…",
+    "reasoning": "Reasoning",
+    "auto": "Auto",
+    "on": "On",
+    "off": "Off",
+    "reasoningAuto": "Reasoning uses the model's default.",
+    "reasoningOn": "Reasoning forced on for every request.",
+    "reasoningOff": "Reasoning disabled for every request.",
+    "budget": "Thinking Budget"
+  },
+  "emailDrafts": {
+    "title": "Email drafts",
+    "reply": "Draft a reply",
+    "summary": "Summarize an email",
+    "translate": "Translate into German",
+    "replyPrompt": "Draft a polite reply in German to the following email. Leave unspecified details open.\n\n",
+    "summaryPrompt": "Summarize the following email in German. List any deadlines and open tasks.\n\n",
+    "translatePrompt": "Translate the following email into German. Preserve names, figures, and dates.\n\n"
   }
 }

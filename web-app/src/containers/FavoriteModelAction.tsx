@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { IconStar, IconStarFilled } from '@tabler/icons-react'
 import { useFavoriteModel } from '@/hooks/useFavoriteModel'
 import { Button } from '@/components/ui/button'
@@ -12,7 +13,7 @@ export function FavoriteModelAction({ model }: FavoriteModelActionProps) {
 
   return (
     <Button
-      aria-label="Toggle favorite" 
+      aria-label={uiText("Toggle favorite")}
       variant="ghost"
       size="icon-xs"
       onClick={() => toggleFavorite(model)}

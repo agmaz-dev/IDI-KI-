@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useMemo } from 'react'
 import { IconTrash, IconPlus, IconAlertTriangle } from '@tabler/icons-react'
 
@@ -118,7 +119,7 @@ export function ParametersSection({
     <div className="space-y-3">
       {!hasAny && (
         <div className="text-xs text-muted-foreground py-2">
-          No overrides — using model defaults.
+          {uiText("No overrides — using model defaults.") + ' '}
         </div>
       )}
 
@@ -146,7 +147,7 @@ export function ParametersSection({
 
       {unknownKeys.length > 0 && (
         <div className="text-xs text-muted-foreground">
-          {unknownKeys.length} unrecognized parameter
+          {unknownKeys.length} {uiText("unrecognized parameter") + ' '}
           {unknownKeys.length === 1 ? '' : 's'} hidden:{' '}
           {unknownKeys.join(', ')}
         </div>
@@ -202,14 +203,14 @@ function StandaloneRow({
             <IconAlertTriangle
               size={12}
               className="text-destructive shrink-0"
-              aria-label="Not supported — will be stripped on send"
+              aria-label={uiText("Not supported — will be stripped on send")}
             />
           )}
           {!unsupported && maybeOnly && (
             <IconAlertTriangle
               size={12}
               className="text-amber-500 shrink-0"
-              aria-label="May be ignored by this provider"
+              aria-label={uiText("May be ignored by this provider")}
             />
           )}
         </div>
@@ -240,7 +241,7 @@ function StandaloneRow({
               : 'text-xs text-muted-foreground'
           }
         >
-          {unsupported ? 'Not supported — will be skipped.' : def.effectHint}
+          {unsupported ? uiText("Not supported — will be skipped.") : def.effectHint}
         </div>
       )}
     </div>
@@ -351,7 +352,7 @@ function AddParameterMenu({
   if (items.length === 0) {
     return (
       <div className="text-xs text-muted-foreground">
-        No tunable parameters for this provider.
+        {uiText("No tunable parameters for this provider.") + ' '}
       </div>
     )
   }
@@ -361,7 +362,7 @@ function AddParameterMenu({
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm" className="w-full justify-start">
           <IconPlus size={14} className="mr-1" />
-          Add parameter
+          {uiText("Add parameter") + ' '}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-72 max-h-[60vh] overflow-y-auto">

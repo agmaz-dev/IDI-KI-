@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -73,7 +74,7 @@ export function InputControl({
           variant="outline"
           size="icon-sm"
           type="button"
-          aria-label="Decrement"
+          aria-label={uiText("Decrement")}
           className='rounded-none'
           onClick={() => handleNumberAdjustment(-step)}
           disabled={min !== undefined && numericValue <= min}
@@ -84,7 +85,7 @@ export function InputControl({
           variant="outline"
           size="icon-sm"
           type="button"
-          aria-label="Increment"
+          aria-label={uiText("Increment")}
           className='rounded-r-md'
           onClick={() => handleNumberAdjustment(step)}
           disabled={max !== undefined && numericValue >= max}

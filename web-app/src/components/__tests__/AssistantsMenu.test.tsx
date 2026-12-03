@@ -43,7 +43,7 @@ describe('AssistantsMenu', () => {
     const trigger = screen.getByRole('button', { name: 'Open' })
     await userEvent.click(trigger)
     await waitFor(() => {
-      expect(screen.getByText('None')).toBeInTheDocument()
+      expect(screen.getByText('Keine')).toBeInTheDocument()
     })
     expect(screen.getByText('Alice')).toBeInTheDocument()
     expect(screen.getByText('Bob')).toBeInTheDocument()
@@ -64,10 +64,10 @@ describe('AssistantsMenu', () => {
     const openButton = screen.getByRole('button', { name: 'Open' })
     await userEvent.click(openButton)
     await waitFor(() => {
-      expect(screen.getByText('None')).toBeInTheDocument()
+      expect(screen.getByText('Keine')).toBeInTheDocument()
     })
-    // Find the menuitem containing 'None' (text may be nested)
-    const noneText = screen.getByText('None')
+    // Find the menuitem containing 'Keine' (text may be nested)
+    const noneText = screen.getByText('Keine')
     const noneMenuItem = noneText.closest('[role="menuitem"]')
     expect(noneMenuItem).not.toBeNull()
     await userEvent.click(noneMenuItem!)
@@ -89,7 +89,7 @@ describe('AssistantsMenu', () => {
     const openButton = screen.getByRole('button', { name: 'Open' })
     await userEvent.click(openButton)
     await waitFor(() => {
-      expect(screen.getByText('None')).toBeInTheDocument()
+      expect(screen.getByText('Keine')).toBeInTheDocument()
     })
     // Find the menuitem containing 'Alice' (text may be nested)
     const aliceText = screen.getByText('Alice')
@@ -114,8 +114,8 @@ describe('AssistantsMenu', () => {
     const trigger = screen.getByRole('button', { name: 'Open' })
     await userEvent.click(trigger)
     await waitFor(() => {
-      expect(screen.getByText('None')).toBeInTheDocument()
+      expect(screen.getByText('Keine')).toBeInTheDocument()
     })
-    expect(screen.getByText('No assistants available')).toBeInTheDocument()
+    expect(screen.getByText('Keine Assistenten verfügbar')).toBeInTheDocument()
   })
 })

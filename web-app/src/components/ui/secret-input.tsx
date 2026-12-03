@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import {
@@ -38,7 +39,7 @@ export function SecretInput({ className, value, ...props }: SecretInputProps) {
         <button
           type="button"
           tabIndex={-1}
-          aria-label={revealed ? 'Hide' : 'Reveal'}
+          aria-label={revealed ? uiText("Hide") : uiText("Reveal")}
           className="p-1 rounded text-muted-foreground hover:bg-secondary/50"
           onClick={() => setRevealed((v) => !v)}
         >
@@ -47,7 +48,7 @@ export function SecretInput({ className, value, ...props }: SecretInputProps) {
         <button
           type="button"
           tabIndex={-1}
-          aria-label="Copy"
+          aria-label={uiText("Copy")}
           disabled={!stringValue}
           className="p-1 rounded text-muted-foreground hover:bg-secondary/50 disabled:opacity-40 disabled:pointer-events-none"
           onClick={handleCopy}

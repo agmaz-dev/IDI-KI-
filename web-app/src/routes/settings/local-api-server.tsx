@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { createFileRoute } from '@tanstack/react-router'
 import { route } from '@/constants/routes'
 import HeaderPage from '@/containers/HeaderPage'
@@ -117,8 +118,8 @@ function LocalAPIServerContent() {
     // Validate API key before starting server
     if (serverStatus === 'stopped') {
       console.log('Starting server with port:', serverPort)
-      toast.info('Starting server...', {
-        description: `Attempting to start server on port ${serverPort}`,
+      toast.info(uiText("Starting server..."), {
+        description: uiText("Attempting to start server on port {{port}}", { port: serverPort }),
       })
 
       // if (!apiKey || apiKey.toString().trim().length === 0) {
@@ -272,7 +273,7 @@ function LocalAPIServerContent() {
             <PopoverTrigger asChild>
               <Button size="sm" variant="outline" className="relative z-50">
                 <IconSettings2 size={16} />
-                Configuration
+                {uiText("Configuration")}
               </Button>
             </PopoverTrigger>
             <PopoverContent
@@ -368,10 +369,10 @@ function LocalAPIServerContent() {
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
                       <p className="text-sm font-medium">
-                        Execute tools on server
+                        {uiText("Execute tools on server") + ' '}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Run tools server-side for chat endpoints.
+                        {uiText("Run tools server-side for chat endpoints.") + ' '}
                       </p>
                     </div>
                     <Switch
@@ -521,18 +522,18 @@ function LocalAPIServerContent() {
 
               <Card>
                 <CardItem
-                  title="Server Status"
+                  title={uiText("Server Status")}
                   description={
                     isServerRunning ? (
                       <div className="space-y-1">
-                        <div>The server is currently running.</div>
+                        <div>{uiText("The server is currently running.")}</div>
                         <div className="text-xs font-mono">
                           http://{serverHost}:{serverPort}
                           {apiPrefix}
                         </div>
                       </div>
                     ) : (
-                      'The server is stopped.'
+                      uiText("The server is stopped.")
                     )
                   }
                 />
@@ -570,7 +571,7 @@ function LocalAPIServerContent() {
                   <CollapsibleTrigger className="flex items-center gap-2 hover:no-underline data-[state=open]:[&>svg.chevron-down]:hidden data-[state=closed]:[&>svg.chevron-up]:hidden">
                     <IconChevronDown size={16} className="chevron-down" />
                     <IconChevronUp size={16} className="chevron-up" />
-                    <span className="font-medium text-sm">Server Log</span>
+                    <span className="font-medium text-sm">{uiText("Server Log")}</span>
                   </CollapsibleTrigger>
                   <Button
                     variant="outline"
@@ -579,7 +580,7 @@ function LocalAPIServerContent() {
                     className="text-muted-foreground hover:text-foreground"
                   >
                     <IconExternalLink size={14} className="mr-1" />
-                    Open in New Window
+                    {uiText("Open in New Window") + ' '}
                   </Button>
                 </div>
                 <CollapsibleContent>

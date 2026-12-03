@@ -1,3 +1,6 @@
+import llamaSettings from '../../../../../../extensions/llamacpp-extension/settings.json'
+import i18n from '@/i18n/setup'
+import { uiText } from '@/i18n/uiText'
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
@@ -683,6 +686,33 @@ describe('ProviderDetail route', () => {
         expect(h.modelLoad.setModelLoadError).toHaveBeenCalled()
       })
     })
+  })
+
+  it('renders all built-in llama.cpp setting labels and descriptions in German', () => {
+    i18n.changeLanguage('de-DE')
+    h.params.providerName = 'llamacpp'
+    const original = h.llamacppProvider.settings
+    h.llamacppProvider.settings = llamaSettings.map((setting) => ({
+      ...setting,
+      controller_type: setting.controllerType,
+      controller_props: setting.controllerProps,
+    }))
+
+    try {
+      renderComponent()
+      expect(screen.getByText('Umgebungsvariablen')).toBeInTheDocument()
+      expect(screen.getByText('Maximal gleichzeitig geladene Modelle')).toBeInTheDocument()
+      expect(screen.getByText('Speicherreserve je Gerät (MiB)')).toBeInTheDocument()
+      for (const setting of llamaSettings.filter(({ key }) => key !== 'fit_ctx')) {
+        for (const source of [setting.title, setting.description]) {
+          const translated = uiText(source)
+          expect(translated).not.toBe(source)
+          expect(screen.getAllByText(translated).length).toBeGreaterThan(0)
+        }
+      }
+    } finally {
+      h.llamacppProvider.settings = original
+    }
   })
 
   describe('Dynamic setting changes', () => {

@@ -35,6 +35,8 @@ export function SamplerDefaults({
       {keys.map((key) => {
         const def = paramsSettings[key]
         if (!def) return null
+        const title = t(`common:samplerFields.${key}.title`, { defaultValue: def.title })
+        const description = t(`common:samplerFields.${key}.description`, { defaultValue: def.description })
         const value =
           pendingValues && key in pendingValues
             ? pendingValues[key]
@@ -45,17 +47,17 @@ export function SamplerDefaults({
         return (
           <div key={key} className="space-y-2">
             <div className="mb-1">
-              <span className="font-medium">{def.title}</span>
+              <span className="font-medium">{title}</span>
             </div>
             <DynamicControllerSetting
-              title={def.title}
-              description={def.description}
+              title={title}
+              description={description}
               controllerType={def.controllerType}
               controllerProps={{ ...(def.controllerProps ?? {}), value }}
               onChange={(newValue) => onChange(key, newValue)}
             />
             <p className="text-muted-foreground leading-normal text-xs">
-              {def.description}
+              {description}
             </p>
           </div>
         )

@@ -177,7 +177,7 @@ export function DictationButton({ onText }: { onText: (text: string) => void }) 
       }
 
       recorder.start()
-      void invoke('speech_warm_voxtral').catch(() => {
+      void invoke('speech_warm_dictation').catch(() => {
         // If warming fails, the transcription reports the actual setup error.
       })
       pending.current = null

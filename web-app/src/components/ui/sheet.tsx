@@ -1,5 +1,6 @@
 "use client"
 
+import { uiText } from '@/i18n/uiText'
 import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
 import { XIcon } from "lucide-react"
@@ -88,7 +89,7 @@ function SheetContent({
             offsetForTitlebar && "top-15"
           )}>
             <XIcon className="size-4" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{uiText("Close")}</span>
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Content>

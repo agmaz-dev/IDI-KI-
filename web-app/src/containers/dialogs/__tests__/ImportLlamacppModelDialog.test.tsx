@@ -1,4 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import i18n from '@/i18n/setup'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import '@testing-library/jest-dom'
 
@@ -47,7 +48,10 @@ const openDialog = () => {
 }
 
 describe('ImportLlamacppModelDialog', () => {
+  afterEach(() => i18n.changeLanguage('de-DE'))
+
   beforeEach(() => {
+    i18n.changeLanguage('en')
     vi.clearAllMocks()
     hoisted.validateGgufFile.mockResolvedValue({
       isValid: true,

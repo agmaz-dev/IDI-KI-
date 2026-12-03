@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useState, useEffect, useRef } from 'react'
 import {
   Dialog,
@@ -92,7 +93,7 @@ export default function AddEditCustomCliDialog({
         }}
       >
         <DialogHeader>
-          <DialogTitle>Environment Variables</DialogTitle>
+          <DialogTitle>{uiText("Environment Variables")}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
@@ -111,7 +112,7 @@ export default function AddEditCustomCliDialog({
           {/* Environment Variables */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-sm">Environment Variables</label>
+              <label className="text-sm">{uiText("Environment Variables")}</label>
               <div
                 className="size-6 cursor-pointer flex items-center justify-center rounded hover:bg-secondary transition-all duration-200 ease-in-out"
                 onClick={handleAddEnv}
@@ -125,13 +126,13 @@ export default function AddEditCustomCliDialog({
                 <Input
                   value={env.key}
                   onChange={(e) => handleEnvKeyChange(index, e.target.value)}
-                  placeholder="Key"
+                  placeholder={uiText("Key")}
                   className="flex-1"
                 />
                 <Input
                   value={env.value}
                   onChange={(e) => handleEnvValueChange(index, e.target.value)}
-                  placeholder="Value"
+                  placeholder={uiText("Value")}
                   className="flex-1"
                 />
                 {envVars.length > 1 && (

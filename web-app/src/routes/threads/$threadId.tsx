@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { createFileRoute, useParams, useSearch } from '@tanstack/react-router'
@@ -2205,7 +2206,7 @@ function ThreadDetail() {
                 status === CHAT_STATUS.SUBMITTED && (
                 <div className="flex flex-row items-center gap-2">
                   {pendingContinueMessage && (
-                    <Shimmer duration={1}>Growing the Mind...</Shimmer>
+                    <Shimmer duration={1}>{uiText("Growing the Mind...")}</Shimmer>
                   )}
                   {!pendingContinueMessage && !lastIsAssistant && (
                     <PromptProgress />
@@ -2219,10 +2220,10 @@ function ThreadDetail() {
                     <div className="flex-1">
                       <p className="text-sm font-medium text-destructive mb-1">
                         {oomError
-                          ? 'llama.cpp ran out of memory'
+                          ? uiText("llama.cpp ran out of memory")
                           : backendError
-                            ? 'GGML backend encountered an error'
-                            : 'Model ran out of context size'}
+                            ? uiText("GGML backend encountered an error")
+                            : uiText("Model ran out of context size")}
                       </p>
                       <div className="table table-fixed w-full">
                         <span
@@ -2239,10 +2240,10 @@ function ThreadDetail() {
                       </div>
                       {oomError && (
                         <ul className="mt-2 list-disc pl-5 text-xs text-muted-foreground space-y-0.5">
-                          <li>Reduce context size (ctx-size)</li>
-                          <li>Disable MTP (Multi-Token Prediction)</li>
-                          <li>Lower n-gpu-layers or switch to a CPU backend</li>
-                          <li>Use a smaller / more quantized model</li>
+                          <li>{uiText("Reduce context size (ctx-size)")}</li>
+                          <li>{uiText("Disable MTP (Multi-Token Prediction)")}</li>
+                          <li>{uiText("Lower n-gpu-layers or switch to a CPU backend")}</li>
+                          <li>{uiText("Use a smaller / more quantized model")}</li>
                         </ul>
                       )}
                       {offersContextIncrease(
@@ -2256,7 +2257,7 @@ function ThreadDetail() {
                           onClick={handleContextSizeIncrease}
                         >
                           <IconAlertCircle className="size-4 mr-2" />
-                          Increase Context Size
+                          {uiText("Increase Context Size") + ' '}
                         </Button>
                       ) : oomError || backendError ? (
                         <Button
@@ -2266,7 +2267,7 @@ function ThreadDetail() {
                           onClick={() => handleRegenerate()}
                         >
                           <IconRefresh className="size-4 mr-2" />
-                          Reload
+                          {uiText("Reload")}
                         </Button>
                       ) : null}
                     </div>

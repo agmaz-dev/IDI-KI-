@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 import {
@@ -22,13 +23,13 @@ interface ModelSupportStatusProps {
 }
 
 const TIER_STYLES: Record<FitTier, { dot: string; label: string }> = {
-  green: { dot: 'bg-green-500', label: 'Should run comfortably on your device' },
+  green: { dot: 'bg-green-500', label: uiText('Should run comfortably on your device') },
   yellow: {
     dot: 'bg-yellow-500',
-    label: 'Will run but leaves little memory headroom',
+    label: uiText('Will run but leaves little memory headroom'),
   },
-  red: { dot: 'bg-red-500', label: 'Likely exceeds your available memory' },
-  unknown: { dot: 'bg-secondary', label: 'Fit unknown' },
+  red: { dot: 'bg-red-500', label: uiText('Likely exceeds your available memory') },
+  unknown: { dot: 'bg-secondary', label: uiText('Fit unknown') },
 }
 
 export const ModelSupportStatus = ({
@@ -75,7 +76,7 @@ export const ModelSupportStatus = ({
   if (tier === 'unknown') return null
 
   const style = TIER_STYLES[tier]
-  const tooltip = `${style.label} (estimated)`
+  const tooltip = uiText("{{label}} (estimated)", { label: style.label })
 
   return (
     <TooltipProvider>
@@ -87,7 +88,7 @@ export const ModelSupportStatus = ({
               style.dot,
               className
             )}
-            aria-label={`Device compatibility: ${tier}`}
+            aria-label={uiText("Device compatibility: {{label}}", { label: style.label })}
           />
         </TooltipTrigger>
         <TooltipContent>

@@ -1,4 +1,5 @@
 ﻿import { createFileRoute } from '@tanstack/react-router'
+import { uiText } from '@/i18n/uiText'
 import { route } from '@/constants/routes'
 import SettingsMenu from '@/containers/SettingsMenu'
 import HeaderPage from '@/containers/HeaderPage'
@@ -56,8 +57,8 @@ function InterfaceSettings() {
                 actions={<FontSizeSwitcher />}
               />
               <CardItem
-                title="Accent color"
-                description="Customize the accent color of the application."
+                title={uiText("Accent color")}
+                description={uiText("Customize the accent color of the application.")}
                 className="flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-y-2"
                 actions={<AccentColorPicker />}
               />

@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { isDev } from '@/lib/utils'
 import { useState, useCallback, useEffect } from 'react'
 import { events, AppEvent } from '@janhq/core'
@@ -233,7 +234,7 @@ export const useAppUpdater = () => {
 
       // Emit app update download error event
       events.emit(AppEvent.onAppUpdateDownloadError, {
-        message: error instanceof Error ? error.message : 'Unknown error',
+        message: error instanceof Error ? error.message : uiText('Unknown error'),
       })
     }
   }, [updateState.updateInfo])

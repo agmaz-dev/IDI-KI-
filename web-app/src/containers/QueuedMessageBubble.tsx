@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { memo } from 'react'
 import { IconClock, IconX } from '@tabler/icons-react'
 import type { QueuedMessage } from '@/stores/message-queue-store'
@@ -21,7 +22,7 @@ export const QueuedMessageChip = memo(function QueuedMessageChip({
       <span
         className="truncate text-foreground/70 cursor-pointer hover:text-foreground transition-colors"
         onClick={() => onEdit?.(message)}
-        title="Click to edit"
+        title={uiText("Click to edit")}
       >
         {message.text}
       </span>

@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import * as React from "react";
@@ -302,7 +303,7 @@ function DropDrawerContent({
                   >
                     <ChevronLeftIcon className="size-5" />
                   </button>
-                  <DrawerTitle>{submenuTitle || "Submenu"}</DrawerTitle>
+                  <DrawerTitle>{submenuTitle || uiText("Submenu")}</DrawerTitle>
                 </div>
               </DrawerHeader>
               <div className="flex-1 relative overflow-y-auto max-h-[70vh]">
@@ -331,7 +332,7 @@ function DropDrawerContent({
           ) : (
             <>
               <DrawerHeader className="sr-only">
-                <DrawerTitle>Menu</DrawerTitle>
+                <DrawerTitle>{uiText("Menu")}</DrawerTitle>
               </DrawerHeader>
               <div className="overflow-y-auto max-h-[70vh]">
                 <AnimatePresence

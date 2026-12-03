@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import {
@@ -115,7 +116,7 @@ export function EditMessageDialog({
                     <img
                       className="object-cover w-full h-full rounded-lg"
                       src={imageUrl}
-                      alt={`Attached image ${index + 1}`}
+                      alt={uiText("Attached image {{number}}", { number: index + 1 })}
                     />
                     <div
                       className="absolute -top-1 -right-2.5 bg-destructive size-5 flex rounded-full items-center justify-center cursor-pointer"

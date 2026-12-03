@@ -44,6 +44,25 @@ pub fn parse_pdf(file_path: &str) -> Result<String, RagError> {
     // Require at least 50 non-whitespace characters to consider it a text PDF
     // This threshold filters out PDFs that are purely images or scanned documents
     if meaningful_chars < 50 {
+        #[cfg(target_os = "macos")]
+        if let Some(helper) = std::env::current_exe()
+            .ok()
+            .map(|exe| exe.with_file_name("jan-pdf-ocr"))
+            .filter(|helper| helper.is_file())
+        {
+            let output = std::process::Command::new(helper).arg(file_path).output()?;
+            if !output.status.success() {
+                let detail = String::from_utf8_lossy(&output.stderr);
+                return Err(RagError::ParseError(format!("PDF-Texterkennung fehlgeschlagen: {detail}")));
+            }
+            let recognized = String::from_utf8_lossy(&output.stdout);
+            if !recognized.trim().is_empty() {
+                return Ok(recognized.into_owned());
+            }
+            return Err(RagError::ParseError(
+                "PDF-Texterkennung hat keinen lesbaren Text gefunden.".to_string(),
+            ));
+        }
         return Err(RagError::ParseError(
             "PDF appears to be image-based or scanned. OCR is not supported yet. Please use a text-based PDF.".to_string()
         ));

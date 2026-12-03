@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 /** Maps a raw backend identifier to a human-readable display name. */
 export function getBackendDisplayName(backend: string): string {
   const b = backend.toLowerCase()
@@ -83,8 +84,8 @@ export function getInstallRecommendations(
     recommendations.push({
       label: `NVIDIA CUDA Toolkit${versionSuffix}`,
       description: isWindows
-        ? `Install the CUDA Toolkit${versionSuffix} from NVIDIA. During installation, select "CUDA" components.`
-        : `Install the CUDA Toolkit${versionSuffix} from NVIDIA. On Debian/Ubuntu: sudo apt install cuda-toolkit-${cudaVersion ?? '12'}. On RHEL/Fedora: use the NVIDIA repo.`,
+        ? uiText('Install the CUDA Toolkit{{version}} from NVIDIA. During installation, select "CUDA" components.', { version: versionSuffix })
+        : uiText('Install the CUDA Toolkit{{version}} from NVIDIA. On Debian/Ubuntu: sudo apt install cuda-toolkit-{{packageVersion}}. On RHEL/Fedora: use the NVIDIA repo.', { version: versionSuffix, packageVersion: cudaVersion ?? '12' }),
       url: 'https://developer.nvidia.com/cuda-downloads',
       libs: cudaLibs,
     })

@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useState, useEffect, useCallback } from 'react'
 import { invoke } from '@tauri-apps/api/core'
 import { toast } from 'sonner'
@@ -126,7 +127,7 @@ export function SecurityConfigDialog({
       setAuthMode(result.auth_mode)
       setRequirePairing(result.require_pairing)
     } catch {
-      toast.error('Failed to load security settings')
+      toast.error(uiText("Failed to load security settings"))
     } finally {
       setIsLoadingStatus(false)
     }
@@ -139,7 +140,7 @@ export function SecurityConfigDialog({
       const result = await invoke<DeviceInfo[]>('security_get_devices')
       setDevices(result)
     } catch {
-      toast.error('Failed to load devices')
+      toast.error(uiText("Failed to load devices"))
     } finally {
       setIsLoadingDevices(false)
     }
@@ -152,7 +153,7 @@ export function SecurityConfigDialog({
       const result = await invoke<AccessLogEntry[]>('security_get_logs', { limit: 100 })
       setLogs(result)
     } catch {
-      toast.error('Failed to load access logs')
+      toast.error(uiText("Failed to load access logs"))
     } finally {
       setIsLoadingLogs(false)
     }
@@ -199,10 +200,10 @@ export function SecurityConfigDialog({
       setAuthMode(newMode)
       setGeneratedToken(null)
       await fetchStatus()
-      toast.success(`Authentication mode changed to ${newMode}`)
+      toast.success(uiText('Authentication mode changed.'))
       onSave?.()
     } catch {
-      toast.error('Failed to change authentication mode')
+      toast.error(uiText("Failed to change authentication mode"))
     } finally {
       setIsChangingAuthMode(false)
       setConfirmAction({ type: null })
@@ -217,10 +218,10 @@ export function SecurityConfigDialog({
       setGeneratedToken(token)
       setShowToken(true)
       await fetchStatus()
-      toast.success('New access token generated')
+      toast.success(uiText("New access token generated"))
       onSave?.()
     } catch {
-      toast.error('Failed to generate token')
+      toast.error(uiText("Failed to generate token"))
     } finally {
       setIsGeneratingToken(false)
     }
@@ -232,22 +233,22 @@ export function SecurityConfigDialog({
     try {
       await navigator.clipboard.writeText(generatedToken)
       setTokenCopied(true)
-      toast.success('Token copied to clipboard')
+      toast.success(uiText("Token copied to clipboard"))
       setTimeout(() => setTokenCopied(false), 2000)
     } catch {
-      toast.error('Failed to copy token')
+      toast.error(uiText("Failed to copy token"))
     }
   }
 
   // Set password
   const handleSetPassword = async () => {
     if (!password || password !== confirmPassword) {
-      toast.error('Passwords do not match')
+      toast.error(uiText("Passwords do not match"))
       return
     }
 
     if (password.length < 8) {
-      toast.error('Password must be at least 8 characters')
+      toast.error(uiText("Password must be at least 8 characters"))
       return
     }
 
@@ -257,10 +258,10 @@ export function SecurityConfigDialog({
       setPassword('')
       setConfirmPassword('')
       await fetchStatus()
-      toast.success('Password set successfully')
+      toast.success(uiText("Password set successfully"))
       onSave?.()
     } catch {
-      toast.error('Failed to set password')
+      toast.error(uiText("Failed to set password"))
     } finally {
       setIsSettingPassword(false)
     }
@@ -274,11 +275,11 @@ export function SecurityConfigDialog({
       setRequirePairing(enabled)
       await fetchStatus()
       toast.success(
-        enabled ? 'Device pairing required' : 'Device pairing disabled'
+        enabled ? uiText("Device pairing required") : uiText("Device pairing disabled")
       )
       onSave?.()
     } catch {
-      toast.error('Failed to update pairing setting')
+      toast.error(uiText("Failed to update pairing setting"))
     } finally {
       setIsTogglingPairing(false)
     }
@@ -291,10 +292,10 @@ export function SecurityConfigDialog({
       await invoke('security_revoke_device', { device_id: deviceId })
       await fetchDevices()
       await fetchStatus()
-      toast.success('Device access revoked')
+      toast.success(uiText("Device access revoked"))
       onSave?.()
     } catch {
-      toast.error('Failed to revoke device access')
+      toast.error(uiText("Failed to revoke device access"))
     } finally {
       setRevokingDeviceId(null)
       setConfirmAction({ type: null })
@@ -307,9 +308,9 @@ export function SecurityConfigDialog({
     try {
       await invoke('security_clear_logs')
       setLogs([])
-      toast.success('Access logs cleared')
+      toast.success(uiText("Access logs cleared"))
     } catch {
-      toast.error('Failed to clear logs')
+      toast.error(uiText("Failed to clear logs"))
     } finally {
       setIsClearingLogs(false)
       setConfirmAction({ type: null })
@@ -345,7 +346,7 @@ export function SecurityConfigDialog({
         )}
       >
         <IconKey size={16} />
-        Authentication
+        {uiText("Authentication")}
       </button>
       <button
         onClick={() => setActiveTab('devices')}
@@ -357,7 +358,7 @@ export function SecurityConfigDialog({
         )}
       >
         <IconDevices size={16} />
-        Devices
+        {uiText("Devices")}
       </button>
       <button
         onClick={() => setActiveTab('logs')}
@@ -369,7 +370,7 @@ export function SecurityConfigDialog({
         )}
       >
         <IconHistory size={16} />
-        Logs
+        {uiText("Logs")}
       </button>
     </div>
   )
@@ -380,17 +381,17 @@ export function SecurityConfigDialog({
       {/* Current Status */}
       {status && (
         <div className="bg-secondary/30 rounded-lg p-4 space-y-2">
-          <h4 className="font-medium text-foreground text-sm">Current Status</h4>
+          <h4 className="font-medium text-foreground text-sm">{uiText("Current Status")}</h4>
           <div className="grid grid-cols-2 gap-2 text-sm">
-            <span className="text-muted-foreground">Auth Mode:</span>
-            <span className="text-foreground capitalize">{status.auth_mode}</span>
-            <span className="text-muted-foreground">Has Token:</span>
-            <span className="text-foreground">{status.has_token ? 'Yes' : 'No'}</span>
-            <span className="text-muted-foreground">Has Password:</span>
-            <span className="text-foreground">{status.has_password ? 'Yes' : 'No'}</span>
+            <span className="text-muted-foreground">{uiText("Auth Mode:")}</span>
+            <span className="text-foreground capitalize">{uiText(({ none: 'No authentication', token: 'Token', password: 'Password' })[status.auth_mode] ?? status.auth_mode)}</span>
+            <span className="text-muted-foreground">{uiText("Has Token:")}</span>
+            <span className="text-foreground">{status.has_token ? uiText('Yes') : uiText('No')}</span>
+            <span className="text-muted-foreground">{uiText("Has Password:")}</span>
+            <span className="text-foreground">{status.has_password ? uiText('Yes') : uiText('No')}</span>
             {status.recent_auth_failures > 0 && (
               <>
-                <span className="text-muted-foreground">Recent Failures:</span>
+                <span className="text-muted-foreground">{uiText("Recent Failures:")}</span>
                 <span className="text-destructive">{status.recent_auth_failures}</span>
               </>
             )}
@@ -401,7 +402,7 @@ export function SecurityConfigDialog({
       {/* Auth Mode Selection */}
       <div className="space-y-3">
         <label className="text-sm font-medium text-foreground">
-          Authentication Mode
+          {uiText("Authentication Mode") + ' '}
         </label>
         <RadioGroup
           value={authMode}
@@ -414,25 +415,25 @@ export function SecurityConfigDialog({
             <label htmlFor="auth-token" className="flex-1 cursor-pointer">
               <span className="font-medium text-foreground">Token</span>
               <p className="text-sm text-muted-foreground">
-                Require a secret token for API access
+                {uiText("Require a secret token for API access") + ' '}
               </p>
             </label>
           </div>
           <div className="flex items-center space-x-3 p-3 rounded-lg border border-border hover:bg-secondary/30 transition-colors">
             <RadioGroupItem value="password" id="auth-password" />
             <label htmlFor="auth-password" className="flex-1 cursor-pointer">
-              <span className="font-medium text-foreground">Password</span>
+              <span className="font-medium text-foreground">{uiText("Password")}</span>
               <p className="text-sm text-muted-foreground">
-                Require a password for access
+                {uiText("Require a password for access") + ' '}
               </p>
             </label>
           </div>
           <div className="flex items-center space-x-3 p-3 rounded-lg border border-border hover:bg-secondary/30 transition-colors">
             <RadioGroupItem value="none" id="auth-none" />
             <label htmlFor="auth-none" className="flex-1 cursor-pointer">
-              <span className="font-medium text-foreground">None</span>
+              <span className="font-medium text-foreground">{uiText("None")}</span>
               <p className="text-sm text-muted-foreground">
-                No authentication required (not recommended)
+                {uiText("No authentication required (not recommended)") + ' '}
               </p>
             </label>
           </div>
@@ -442,7 +443,7 @@ export function SecurityConfigDialog({
       {/* Token Section */}
       {authMode === 'token' && (
         <div className="space-y-3 p-4 border border-border rounded-lg">
-          <h4 className="font-medium text-foreground">Access Token</h4>
+          <h4 className="font-medium text-foreground">{uiText("Access Token")}</h4>
 
           {generatedToken ? (
             <div className="space-y-3">
@@ -474,16 +475,15 @@ export function SecurityConfigDialog({
               <div className="flex items-start gap-2 text-amber-500 text-sm">
                 <IconAlertTriangle size={16} className="shrink-0 mt-0.5" />
                 <span>
-                  Save this token now. It cannot be retrieved later. You will
-                  need to generate a new one if lost.
+                  {uiText("Save this token now. It cannot be retrieved later. You will need to generate a new one if lost.") + ' '}
                 </span>
               </div>
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">
               {status?.has_token
-                ? 'A token is already configured. Generate a new one to replace it.'
-                : 'No token configured. Generate one to enable token authentication.'}
+                ? uiText("A token is already configured. Generate a new one to replace it.")
+                : uiText("No token configured. Generate one to enable token authentication.")}
             </p>
           )}
 
@@ -496,12 +496,12 @@ export function SecurityConfigDialog({
             {isGeneratingToken ? (
               <>
                 <IconLoader2 className="animate-spin mr-2 h-4 w-4" />
-                Generating...
+                {uiText("Generating...") + ' '}
               </>
             ) : (
               <>
                 <IconKey className="mr-2 h-4 w-4" />
-                Generate New Token
+                {uiText("Generate New Token") + ' '}
               </>
             )}
           </Button>
@@ -511,11 +511,11 @@ export function SecurityConfigDialog({
       {/* Password Section */}
       {authMode === 'password' && (
         <div className="space-y-3 p-4 border border-border rounded-lg">
-          <h4 className="font-medium text-foreground">Set Password</h4>
+          <h4 className="font-medium text-foreground">{uiText("Set Password")}</h4>
           <p className="text-sm text-muted-foreground">
             {status?.has_password
-              ? 'Enter a new password to replace the existing one.'
-              : 'Set a password to enable password authentication.'}
+              ? uiText("Enter a new password to replace the existing one.")
+              : uiText("Set a password to enable password authentication.")}
           </p>
 
           <div className="space-y-3">
@@ -524,7 +524,7 @@ export function SecurityConfigDialog({
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
+                placeholder={uiText("Enter password")}
                 className="pr-10"
               />
               <Button
@@ -540,14 +540,14 @@ export function SecurityConfigDialog({
               type={showPassword ? 'text' : 'password'}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Confirm password"
+              placeholder={uiText("Confirm password")}
             />
             {password && confirmPassword && password !== confirmPassword && (
-              <p className="text-sm text-destructive">Passwords do not match</p>
+              <p className="text-sm text-destructive">{uiText("Passwords do not match")}</p>
             )}
             {password && password.length < 8 && (
               <p className="text-sm text-amber-500">
-                Password must be at least 8 characters
+                {uiText("Password must be at least 8 characters") + ' '}
               </p>
             )}
           </div>
@@ -565,10 +565,10 @@ export function SecurityConfigDialog({
             {isSettingPassword ? (
               <>
                 <IconLoader2 className="animate-spin mr-2 h-4 w-4" />
-                Setting...
+                {uiText("Setting...") + ' '}
               </>
             ) : (
-              'Set Password'
+              uiText("Set Password")
             )}
           </Button>
         </div>
@@ -582,9 +582,9 @@ export function SecurityConfigDialog({
       {/* Pairing Toggle */}
       <div className="flex items-center justify-between p-4 border border-border rounded-lg">
         <div className="space-y-1">
-          <h4 className="font-medium text-foreground">Require Device Pairing</h4>
+          <h4 className="font-medium text-foreground">{uiText("Require Device Pairing")}</h4>
           <p className="text-sm text-muted-foreground">
-            Devices must be approved before they can access
+            {uiText("Devices must be approved before they can access") + ' '}
           </p>
         </div>
         <Switch
@@ -598,7 +598,7 @@ export function SecurityConfigDialog({
       {/* Approved Devices */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h4 className="font-medium text-foreground">Approved Devices</h4>
+          <h4 className="font-medium text-foreground">{uiText("Approved Devices")}</h4>
           <Button
             variant="ghost"
             size="icon-sm"
@@ -619,7 +619,7 @@ export function SecurityConfigDialog({
         ) : devices.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
             <IconDevices size={32} className="mx-auto mb-2 opacity-50" />
-            <p>No approved devices</p>
+            <p>{uiText("No approved devices")}</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -638,7 +638,7 @@ export function SecurityConfigDialog({
                     </span>
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    <span>User: {device.user_id}</span>
+                    <span>{uiText('User:')}{' '}{device.user_id}</span>
                     <span className="mx-2">|</span>
                     <span>Approved: {formatDate(device.approved_at)}</span>
                     {device.last_access && (
@@ -677,7 +677,7 @@ export function SecurityConfigDialog({
     <div className="space-y-4">
       {/* Header with actions */}
       <div className="flex items-center justify-between">
-        <h4 className="font-medium text-foreground">Recent Access Logs</h4>
+        <h4 className="font-medium text-foreground">{uiText("Recent Access Logs")}</h4>
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
@@ -698,7 +698,7 @@ export function SecurityConfigDialog({
             className="text-destructive hover:text-destructive"
           >
             <IconTrash size={16} className="mr-1" />
-            Clear
+            {uiText("Clear") + ' '}
           </Button>
         </div>
       </div>
@@ -711,7 +711,7 @@ export function SecurityConfigDialog({
       ) : logs.length === 0 ? (
         <div className="text-center py-8 text-muted-foreground">
           <IconHistory size={32} className="mx-auto mb-2 opacity-50" />
-          <p>No access logs</p>
+          <p>{uiText("No access logs")}</p>
         </div>
       ) : (
         <div className="space-y-2 max-h-[300px] overflow-y-auto">
@@ -743,9 +743,9 @@ export function SecurityConfigDialog({
                 </span>
               </div>
               <div className="text-muted-foreground text-xs space-x-3">
-                <span>User: {log.user_id}</span>
+                <span>{uiText('User:')}{' '}{log.user_id}</span>
                 {log.ip_address && <span>IP: {log.ip_address}</span>}
-                {log.device_id && <span>Device: {log.device_id}</span>}
+                {log.device_id && <span>{uiText('Device:')}{' '}{log.device_id}</span>}
               </div>
               {log.error && (
                 <p className="text-destructive text-xs mt-1">{log.error}</p>
@@ -797,8 +797,8 @@ export function SecurityConfigDialog({
       >
         <DialogContent className="sm:max-w-[400px]">
           <DialogHeader>
-            <DialogTitle>{title}</DialogTitle>
-            <DialogDescription>{description}</DialogDescription>
+            <DialogTitle>{uiText(title)}</DialogTitle>
+            <DialogDescription>{uiText(description)}</DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
             <Button
@@ -806,10 +806,10 @@ export function SecurityConfigDialog({
               size="sm"
               onClick={() => setConfirmAction({ type: null })}
             >
-              Cancel
+              {uiText("Cancel") + ' '}
             </Button>
             <Button variant="destructive" size="sm" onClick={onConfirm}>
-              {confirmText}
+              {uiText(confirmText)}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -824,10 +824,10 @@ export function SecurityConfigDialog({
           <DialogHeader>
             <div className="flex items-center gap-2">
               <IconShield size={24} className="text-primary" />
-              <DialogTitle>Security Settings</DialogTitle>
+              <DialogTitle>{uiText("Security Settings")}</DialogTitle>
             </div>
             <DialogDescription>
-              Configure authentication, device management, and view access logs
+              {uiText("Configure authentication, device management, and view access logs") + ' '}
             </DialogDescription>
           </DialogHeader>
 
@@ -846,7 +846,7 @@ export function SecurityConfigDialog({
 
           <DialogFooter>
             <Button variant="ghost" size="sm" onClick={onClose}>
-              Close
+              {uiText("Close") + ' '}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import {
   HoverCard,
   HoverCardContent,
@@ -40,29 +41,29 @@ type TriggerStyle = {
 const TRIGGER_STYLES: Record<FitTier, TriggerStyle> = {
   green: {
     icon: IconCheck,
-    label: 'Fits',
-    detail: 'Should run comfortably on your device',
+    label: uiText('Fits'),
+    detail: uiText('Should run comfortably on your device'),
     pill: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
     dot: 'bg-emerald-500',
   },
   yellow: {
     icon: IconAlertTriangle,
-    label: 'May be slow',
-    detail: 'Will run but leaves little memory headroom',
+    label: uiText('May be slow'),
+    detail: uiText('Will run but leaves little memory headroom'),
     pill: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
     dot: 'bg-amber-500',
   },
   red: {
     icon: IconX,
-    label: "Won't fit",
-    detail: 'Likely exceeds your available memory',
+    label: uiText("Won't fit"),
+    detail: uiText('Likely exceeds your available memory'),
     pill: 'bg-red-500/10 text-red-600 dark:text-red-400',
     dot: 'bg-red-500',
   },
   unknown: {
     icon: IconDeviceDesktopQuestion,
-    label: 'Fit unknown',
-    detail: 'Could not estimate memory requirements',
+    label: uiText('Fit unknown'),
+    detail: uiText('Could not estimate memory requirements'),
     pill: 'bg-secondary text-muted-foreground',
     dot: 'bg-neutral-400',
   },
@@ -100,7 +101,7 @@ export const ModelInfoHoverCard = ({
         isDefaultVariant ? 'text-xs px-2 py-1' : 'text-[11px] px-1.5 py-0.5',
         style.pill
       )}
-      aria-label={`Device compatibility: ${style.label}`}
+      aria-label={uiText("Device compatibility: {{label}}", { label: style.label })}
     >
       <Icon size={isDefaultVariant ? 14 : 12} />
       {isDefaultVariant && <span>{style.label}</span>}
@@ -118,8 +119,8 @@ export const ModelInfoHoverCard = ({
             </h4>
             <p className="text-xs text-muted-foreground mt-1">
               {!isDefaultVariant
-                ? 'Model Variant Information'
-                : 'Model Information'}
+                ? uiText("Model Variant Information")
+                : uiText("Model Information")}
             </p>
           </div>
 
@@ -127,7 +128,7 @@ export const ModelInfoHoverCard = ({
             {!model.is_mlx && (
               <div>
                 <span className="text-muted-foreground block">
-                  {isDefaultVariant ? 'Default Quantization' : 'Quantization'}
+                  {isDefaultVariant ? uiText("Default Quantization") : uiText('Quantization')}
                 </span>
                 <span className="font-medium mt-1 inline-block">
                   {extractQuantLabel(displayVariant?.model_id) || 'N/A'}
@@ -137,7 +138,7 @@ export const ModelInfoHoverCard = ({
 
             <div>
               <span className="text-muted-foreground block">
-                Device compatibility
+                {uiText("Device compatibility") + ' '}
               </span>
               <div className="flex items-start gap-2 mt-1">
                 <div
@@ -152,8 +153,7 @@ export const ModelInfoHoverCard = ({
                 </div>
               </div>
               <p className="text-[11px] text-muted-foreground mt-2 italic">
-                Estimated from file size and your hardware. Actual performance
-                depends on quantization and context length.
+                {uiText("Estimated from file size and your hardware. Actual performance depends on quantization and context length.") + ' '}
               </p>
             </div>
           </div>
@@ -161,17 +161,17 @@ export const ModelInfoHoverCard = ({
           {((model.num_mmproj ?? 0) > 0 || model.tools) && (
             <div className="border-t pt-3">
               <h5 className="text-xs font-medium text-muted-foreground mb-2">
-                Features
+                {uiText("Features") + ' '}
               </h5>
               <div className="flex flex-wrap gap-2">
                 {model.tools && (
                   <div className="flex items-center gap-1.5 px-2 py-1 bg-secondary rounded-sm">
-                    <span className="text-xs font-medium">Tools</span>
+                    <span className="text-xs font-medium">{uiText("Tools")}</span>
                   </div>
                 )}
                 {(model.num_mmproj ?? 0) > 0 && (
                   <div className="flex items-center gap-1.5 px-2 py-1 bg-secondary rounded-sm">
-                    <span className="text-xs font-medium">Vision</span>
+                    <span className="text-xs font-medium">{uiText("Vision")}</span>
                   </div>
                 )}
               </div>

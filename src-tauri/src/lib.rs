@@ -43,7 +43,7 @@ macro_rules! invoke_commands_with_extras {
         #[cfg(target_os = "macos")]
         speech::speech_dictate,
         #[cfg(target_os = "macos")]
-        speech::speech_warm_voxtral,
+        speech::speech_warm_dictation,
         #[cfg(target_os = "macos")]
         speech::speech_speak,
         // FS commands - Deperecate soon

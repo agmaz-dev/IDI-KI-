@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import {
   Dialog,
   DialogContent,
@@ -382,22 +383,22 @@ export const ImportLlamacppModelDialog = ({
 
   const handleImport = async () => {
     if (!modelFile) {
-      toast.error('Please select a model file')
+      toast.error(uiText("Please select a model file"))
       return
     }
 
     if (isMultimodal && !mmProjFile) {
-      toast.error('Please select both model and MMPROJ files for multimodal models')
+      toast.error(uiText("Please select both model and MMPROJ files for multimodal models"))
       return
     }
 
     if (isDraftModel && !draftFile) {
-      toast.error('Please select a draft model file')
+      toast.error(uiText("Please select a draft model file"))
       return
     }
 
     if (!modelName) {
-      toast.error('Unable to determine model name from file')
+      toast.error(uiText("Unable to determine model name from file"))
       return
     }
 
@@ -407,7 +408,7 @@ export const ImportLlamacppModelDialog = ({
     )
 
     if (modelExists) {
-      toast.error('Model already exists', {
+      toast.error(uiText("Model already exists"), {
         description: `${modelName} already imported`,
       })
       return
@@ -428,7 +429,7 @@ export const ImportLlamacppModelDialog = ({
         isDraftModel && draftFile ? draftFile : undefined
       )
 
-      toast.success('Model imported successfully', {
+      toast.success(uiText("Model imported successfully"), {
         description: `${modelName} has been imported`,
       })
 
@@ -438,9 +439,9 @@ export const ImportLlamacppModelDialog = ({
       onSuccess?.(modelName)
     } catch (error) {
       console.error('Import model error:', error)
-      toast.error('Failed to import model', {
+      toast.error(uiText("Failed to import model"), {
         description:
-          error instanceof Error ? error.message : 'Unknown error occurred',
+          error instanceof Error ? error.message : uiText('Unknown error occurred'),
       })
     } finally {
       setImporting(false)
@@ -484,13 +485,10 @@ export const ImportLlamacppModelDialog = ({
       >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            Import Model
+            {uiText("Import Model") + ' '}
           </DialogTitle>
           <DialogDescription>
-            Import a GGUF model file to add it to your collection. Enable
-            multimodal support to attach an mmproj for image or audio input,
-            or draft model support for speculative decoding. Embedding models
-            are detected automatically.
+            {uiText("Import a GGUF model file to add it to your collection. Enable multimodal support to attach an mmproj for image or audio input, or draft model support for speculative decoding. Embedding models are detected automatically.") + ' '}
           </DialogDescription>
         </DialogHeader>
 
@@ -501,10 +499,9 @@ export const ImportLlamacppModelDialog = ({
                 <IconSparkles size={20} className="text-muted-foreground" />
               </div>
               <div className="flex-1">
-                <h3 className="font-medium">Multimodal Support</h3>
+                <h3 className="font-medium">{uiText("Multimodal Support")}</h3>
                 <p className="text-sm text-muted-foreground leading-normal">
-                  Enable if your model uses an mmproj for image or audio input.
-                  Modalities are detected from the projector file.
+                  {uiText("Enable if your model uses an mmproj for image or audio input. Modalities are detected from the projector file.") + ' '}
                 </p>
               </div>
               <Switch
@@ -531,11 +528,9 @@ export const ImportLlamacppModelDialog = ({
                 <IconBolt size={20} className="text-muted-foreground" />
               </div>
               <div className="flex-1">
-                <h3 className="font-medium">Draft Model Support</h3>
+                <h3 className="font-medium">{uiText("Draft Model Support")}</h3>
                 <p className="text-sm text-muted-foreground leading-normal">
-                  Attach a smaller draft model (including MTP draft heads) for
-                  speculative decoding. The draft model must share the main
-                  model&apos;s tokenizer and vocabulary.
+                  {uiText("Attach a smaller draft model (including MTP draft heads) for speculative decoding. The draft model must share the main model's tokenizer and vocabulary.") + ' '}
                 </p>
               </div>
               <Switch
@@ -560,7 +555,7 @@ export const ImportLlamacppModelDialog = ({
             <div className=" rounded-lg p-3">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-medium text-muted-foreground">
-                  Model will be saved as:
+                  {uiText("Model will be saved as:") + ' '}
                 </span>
               </div>
               <p className="text-sm font-mono mt-1">
@@ -575,10 +570,10 @@ export const ImportLlamacppModelDialog = ({
             <div className="border  rounded-lg p-4 space-y-3">
               <div className="flex items-center gap-2">
                 <h3 className="font-medium">
-                  Model File (GGUF)
+                  {uiText("Model File (GGUF)") + ' '}
                 </h3>
                 <span className="text-xs bg-secondary px-2 py-1 rounded-sm">
-                  Required
+                  {uiText("Required") + ' '}
                 </span>
               </div>
 
@@ -610,7 +605,7 @@ export const ImportLlamacppModelDialog = ({
                         onClick={() => handleFileSelect('model')}
                         disabled={importing || isValidating}
                       >
-                        Change
+                        {uiText("Change") + ' '}
                       </Button>
                     </div>
                   </div>
@@ -625,7 +620,7 @@ export const ImportLlamacppModelDialog = ({
                         />
                         <div>
                           <p className="text-sm font-medium text-destructive">
-                            Model Validation Error
+                            {uiText("Model Validation Error") + ' '}
                           </p>
                           <p className="text-sm text-destructive/90 mt-1">
                             {validationError}
@@ -644,7 +639,7 @@ export const ImportLlamacppModelDialog = ({
                           className="text-blue-500 animate-spin"
                         />
                         <p className="text-sm text-blue-700">
-                          Validating model file...
+                          {uiText("Validating model file...") + ' '}
                         </p>
                       </div>
                     </div>
@@ -655,11 +650,10 @@ export const ImportLlamacppModelDialog = ({
                       <IconCodeCircle2 size={16} className="mt-0.5 shrink-0" />
                       <div>
                         <p className="text-sm font-medium">
-                          Embedding model detected
+                          {uiText("Embedding model detected") + ' '}
                         </p>
                         <p className="text-xs text-muted-foreground mt-1">
-                          This model will be imported for embeddings only.
-                          Multimodal options are disabled.
+                          {uiText("This model will be imported for embeddings only. Multimodal options are disabled.") + ' '}
                         </p>
                       </div>
                     </div>
@@ -673,7 +667,7 @@ export const ImportLlamacppModelDialog = ({
                   disabled={importing}
                   className="w-full h-12 border border-dashed text-muted-foreground"
                 >
-                  Select GGUF File
+                  {uiText("Select GGUF File") + ' '}
                 </Button>
               )}
             </div>
@@ -681,9 +675,9 @@ export const ImportLlamacppModelDialog = ({
             {isMultimodal && (
               <div className="border rounded-lg p-4 space-y-3">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-medium">MMPROJ File</h3>
+                  <h3 className="font-medium">{uiText("MMPROJ File")}</h3>
                   <span className="text-xs bg-secondary px-2 py-1 rounded-sm">
-                    Required for Multimodal
+                    {uiText("Required for Multimodal") + ' '}
                   </span>
                 </div>
 
@@ -715,7 +709,7 @@ export const ImportLlamacppModelDialog = ({
                           onClick={() => handleFileSelect('mmproj')}
                           disabled={importing || isValidatingMmproj}
                         >
-                          Change
+                          {uiText("Change") + ' '}
                         </Button>
                       </div>
                       {!isValidatingMmproj &&
@@ -728,7 +722,7 @@ export const ImportLlamacppModelDialog = ({
                             {detectedModalities.vision && (
                               <span className="inline-flex items-center gap-1 text-xs bg-secondary px-2 py-0.5 rounded-sm">
                                 <IconPhoto size={12} />
-                                Vision
+                                {uiText("Vision")}
                               </span>
                             )}
                             {detectedModalities.audio && (
@@ -751,7 +745,7 @@ export const ImportLlamacppModelDialog = ({
                           />
                           <div>
                             <p className="text-sm font-medium text-destructive">
-                              MMProj Validation Error
+                              {uiText("MMProj Validation Error") + ' '}
                             </p>
                             <p className="text-sm text-destructive/90 mt-1">
                               {mmprojValidationError}
@@ -770,7 +764,7 @@ export const ImportLlamacppModelDialog = ({
                             className="text-blue-500 animate-spin"
                           />
                           <p className="text-sm text-blue-700">
-                            Validating MMProj file...
+                            {uiText("Validating MMProj file...") + ' '}
                           </p>
                         </div>
                       </div>
@@ -784,7 +778,7 @@ export const ImportLlamacppModelDialog = ({
                     disabled={importing}
                     className="w-full h-12 border border-dashed text-muted-foreground"
                   >
-                    Select MMPROJ File
+                    {uiText("Select MMPROJ File") + ' '}
                   </Button>
                 )}
               </div>
@@ -793,9 +787,9 @@ export const ImportLlamacppModelDialog = ({
             {isDraftModel && (
               <div className="border rounded-lg p-4 space-y-3">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-medium">Draft Model File (GGUF)</h3>
+                  <h3 className="font-medium">{uiText("Draft Model File (GGUF)")}</h3>
                   <span className="text-xs bg-secondary px-2 py-1 rounded-sm">
-                    Required for Draft Model
+                    {uiText("Required for Draft Model") + ' '}
                   </span>
                 </div>
 
@@ -824,7 +818,7 @@ export const ImportLlamacppModelDialog = ({
                           onClick={() => handleFileSelect('draft')}
                           disabled={importing || isValidatingDraft}
                         >
-                          Change
+                          {uiText("Change") + ' '}
                         </Button>
                       </div>
                     </div>
@@ -838,7 +832,7 @@ export const ImportLlamacppModelDialog = ({
                           />
                           <div>
                             <p className="text-sm font-medium text-destructive">
-                              Draft Model Validation Error
+                              {uiText("Draft Model Validation Error") + ' '}
                             </p>
                             <p className="text-sm text-destructive/90 mt-1">
                               {draftValidationError}
@@ -856,7 +850,7 @@ export const ImportLlamacppModelDialog = ({
                             className="text-blue-500 animate-spin"
                           />
                           <p className="text-sm text-blue-700">
-                            Validating draft model file...
+                            {uiText("Validating draft model file...") + ' '}
                           </p>
                         </div>
                       </div>
@@ -870,7 +864,7 @@ export const ImportLlamacppModelDialog = ({
                     disabled={importing}
                     className="w-full h-12 border border-dashed text-muted-foreground"
                   >
-                    Select Draft GGUF File
+                    {uiText("Select Draft GGUF File") + ' '}
                   </Button>
                 )}
               </div>
@@ -885,7 +879,7 @@ export const ImportLlamacppModelDialog = ({
             onClick={() => handleOpenChange(false)}
             disabled={importing}
           >
-            Cancel
+            {uiText("Cancel") + ' '}
           </Button>
           <Button
             onClick={handleImport}
@@ -905,7 +899,7 @@ export const ImportLlamacppModelDialog = ({
             }
           >
             {importing && <IconLoader2 className="mr-2 size-4 animate-spin" />}
-            {importing ? 'Importing...' : 'Import Model'}
+            {importing ? uiText("Importing...") : uiText("Import Model")}
           </Button>
         </div>
       </DialogContent>

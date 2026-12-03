@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from '@/i18n/react-i18next-compat'
@@ -37,7 +38,7 @@ export function DependencyAdvice({
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-medium text-main-view-fg">
-                    {rec.label}
+                    {uiText(rec.label)}
                   </span>
                   {rec.url && (
                     <a
@@ -52,7 +53,7 @@ export function DependencyAdvice({
                   )}
                 </div>
                 <p className="text-xs text-main-view-fg/60 leading-relaxed">
-                  {rec.description}
+                  {uiText(rec.description)}
                 </p>
               </li>
             ))}

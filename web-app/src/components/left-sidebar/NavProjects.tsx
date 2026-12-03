@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import {
   FolderEditIcon,
   FolderIcon,
@@ -61,7 +62,7 @@ function ProjectItem({
         <DropdownMenuTrigger asChild>
           <SidebarMenuAction showOnHover className="hover:bg-sidebar-foreground/8">
             <MoreHorizontal />
-            <span className="sr-only">More</span>
+            <span className="sr-only">{uiText("More")}</span>
           </SidebarMenuAction>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -73,16 +74,16 @@ function ProjectItem({
             navigate({ to: '/project/$projectId', params: { projectId: item.id } })
           }}>
             <FolderOpenIcon className="text-muted-foreground" />
-            <span>View Project</span>
+            <span>{uiText("View Project")}</span>
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => onEdit(item)}>
             <FolderEditIcon className="text-muted-foreground" />
-            <span>Edit Project</span>
+            <span>{uiText("Edit Project")}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={() => onDelete(item)}>
             <Trash2 />
-            <span>Delete Project</span>
+            <span>{uiText("Delete Project")}</span>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import HeaderPage from '@/containers/HeaderPage'
 import {
   createFileRoute,
@@ -203,16 +204,16 @@ function HubModelDetailContent() {
         <HeaderPage>
           <Button
           onClick={() => navigate({ to: route.hub.index })}
-          aria-label="Go back"
+          aria-label={uiText("Go back")}
           variant="ghost"
           size="sm"
         >
           <IconArrowLeft size={18} className="text-muted-foreground" />
-          <span className="text-foreground">Back to Hub</span>
+          <span className="text-foreground">{uiText("Back to Hub")}</span>
         </Button>
         </HeaderPage>
         <div className="flex-1 flex items-center justify-center">
-          <p className="text-muted-foreground">Model not found</p>
+          <p className="text-muted-foreground">{uiText("Model not found")}</p>
         </div>
       </div>
     )
@@ -224,13 +225,13 @@ function HubModelDetailContent() {
         <div className="flex items-center gap-2 w-full">
           <Button
             onClick={() => navigate({ to: route.hub.index })}
-            aria-label="Go back"
+            aria-label={uiText("Go back")}
             variant="ghost"
             size="sm"
             className='relative z-20'
           >
             <IconArrowLeft size={18} className="text-muted-foreground" />
-            <span className="text-foreground">Back to Hub</span>
+            <span className="text-foreground">{uiText("Back to Hub")}</span>
           </Button>
         </div>
       </HeaderPage>
@@ -255,17 +256,17 @@ function HubModelDetailContent() {
               <div className="flex items-center gap-4 text-sm text-foreground mb-4 flex-wrap">
                 {modelData.developer && (
                   <>
-                    <span>By {modelData.developer}</span>
+                    <span>{uiText("By")}{' '}{modelData.developer}</span>
                   </>
                 )}
                 <div className="flex items-center gap-2">
                   <IconDownload size={16} />
-                  <span>{modelData.downloads || 0} Downloads</span>
+                  <span>{modelData.downloads || 0}{' '}{t('hub:downloads')}</span>
                 </div>
                 {modelData.created_at && (
                   <div className="flex items-center gap-2">
                     <IconClock size={16} />
-                    <span>Updated {formatDate(modelData.created_at)}</span>
+                    <span>{uiText("Updated")}{' '}{formatDate(modelData.created_at)}</span>
                   </div>
                 )}
               </div>
@@ -304,7 +305,7 @@ function HubModelDetailContent() {
                 <div className="flex items-center gap-2 mb-4">
                   <IconFileCode size={20} className="text-muted-foreground" />
                   <h2 className="text-lg font-semibold text-foreground">
-                    Variants ({displayQuants.length})
+                    {uiText("Variants (")}{displayQuants.length})
                   </h2>
                 </div>
 
@@ -319,11 +320,11 @@ function HubModelDetailContent() {
                           Format
                         </th>
                         <th className="text-left py-3 px-2 text-sm font-medium">
-                          Size
+                          {uiText("Size")}
                         </th>
                         <th></th>
                         <th className="text-right py-3 px-2 text-sm font-medium">
-                          Action
+                          {uiText("Action")}
                         </th>
                       </tr>
                     </thead>
@@ -480,7 +481,7 @@ function HubModelDetailContent() {
                 {isLoadingReadme ? (
                   <div className="flex items-center justify-center py-8">
                     <span className="text-muted-foreground">
-                      Loading README...
+                      {uiText("Loading README...") + ' '}
                     </span>
                   </div>
                 ) : readmeContent ? (
@@ -491,7 +492,7 @@ function HubModelDetailContent() {
                 ) : (
                   <div className="flex items-center justify-center py-8">
                     <span className="text-muted-foreground">
-                      Failed to load README
+                      {uiText("Failed to load README") + ' '}
                     </span>
                   </div>
                 )}

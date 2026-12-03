@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { uiText } from '@/i18n/uiText'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { route } from '@/constants/routes'
@@ -656,7 +657,7 @@ function HubContent() {
                                   </span>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  <p>Requires MLX engine (Apple Silicon only)</p>
+                                  <p>{uiText("Requires MLX engine (Apple Silicon only)")}</p>
                                 </TooltipContent>
                               </Tooltip>
                             )}
@@ -738,13 +739,13 @@ function HubContent() {
                                                 tier.className
                                               )}
                                             >
-                                              {tier.label}
+                                              {uiText(tier.label)}
                                             </span>
                                           ) : null
                                         })()}
                                         {variant.model_id === recommendedId && (
                                           <span className="text-xs font-medium px-1.5 py-0.5 rounded bg-primary/10 text-primary">
-                                            Recommended
+                                            {uiText("Recommended")}
                                           </span>
                                         )}
                                       </div>

@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import {
   Dialog,
   DialogContent,
@@ -55,19 +56,19 @@ export const ImportMlxModelDialog = ({
 
   const handleImport = async () => {
     if (!selectedPath) {
-      toast.error('Please select a model folder')
+      toast.error(uiText("Please select a model folder"))
       return
     }
 
     if (!modelName) {
-      toast.error('Please enter a model name')
+      toast.error(uiText("Please enter a model name"))
       return
     }
 
     // Validate model name - only allow alphanumeric, underscore, hyphen, and dot
     //eslint-disable-next-line
     if (!/^[a-zA-Z0-9/_.\-]+$/.test(modelName)) {
-      toast.error('Invalid model name. Only alphanumeric and _ - . characters are allowed.')
+      toast.error(uiText("Invalid model name. Only alphanumeric and _ - . characters are allowed."))
       return
     }
 
@@ -77,7 +78,7 @@ export const ImportMlxModelDialog = ({
     )
 
     if (modelExists) {
-      toast.error('Model already exists', {
+      toast.error(uiText("Model already exists"), {
         description: `${modelName} already imported`,
       })
       return
@@ -100,7 +101,7 @@ export const ImportMlxModelDialog = ({
       })
       console.log('[MLX Import] Import completed')
 
-      toast.success('Model imported successfully', {
+      toast.success(uiText("Model imported successfully"), {
         description: `${modelName} has been imported`,
       })
 
@@ -111,7 +112,7 @@ export const ImportMlxModelDialog = ({
       onSuccess?.(modelName)
     } catch (error) {
       console.error('[MLX Import] Import model error:', error)
-      toast.error('Failed to import model', {
+      toast.error(uiText("Failed to import model"), {
         description:
           error instanceof Error ? error.message : String(error),
       })
@@ -148,12 +149,10 @@ export const ImportMlxModelDialog = ({
       >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            Import MLX Model
+            {uiText("Import MLX Model") + ' '}
           </DialogTitle>
           <DialogDescription>
-            Import a local MLX model folder for use with MLX. MLX models are
-            typically downloaded from HuggingFace and contain safetensors files
-            along with config and tokenizer files.
+            {uiText("Import a local MLX model folder for use with MLX. MLX models are typically downloaded from HuggingFace and contain safetensors files along with config and tokenizer files.") + ' '}
           </DialogDescription>
         </DialogHeader>
 
@@ -161,17 +160,17 @@ export const ImportMlxModelDialog = ({
           {/* Model Name Input */}
           <div className="space-y-2">
             <label className="text-sm font-medium">
-              Model Name
+              {uiText("Model Name") + ' '}
             </label>
             <input
               type="text"
               value={modelName}
               onChange={(e) => setModelName(e.target.value)}
-              placeholder="my-mlx-model"
+              placeholder={uiText("my-mlx-model")}
               className="w-full px-3 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50"
             />
             <p className="text-xs text-muted-foreground">
-              Only alphanumeric and _ - . characters are allowed
+              {uiText("Only alphanumeric and _ - . characters are allowed") + ' '}
             </p>
           </div>
 
@@ -179,10 +178,10 @@ export const ImportMlxModelDialog = ({
           <div className="border rounded-lg p-4 space-y-3">
             <div className="flex items-center gap-2">
               <h3 className="font-medium">
-                Model Folder
+                {uiText("Model Folder") + ' '}
               </h3>
               <span className="text-xs bg-secondary px-2 py-1 rounded-sm">
-                Required
+                {uiText("Required") + ' '}
               </span>
             </div>
 
@@ -201,7 +200,7 @@ export const ImportMlxModelDialog = ({
                     onClick={handleFileSelect}
                     disabled={importing}
                   >
-                    Change
+                    {uiText("Change") + ' '}
                   </Button>
                 </div>
               </div>
@@ -213,7 +212,7 @@ export const ImportMlxModelDialog = ({
                 disabled={importing}
                 className="w-full h-12 border border-dashed text-muted-foreground"
               >
-                Select Model Folder
+                {uiText("Select Model Folder") + ' '}
               </Button>
             )}
           </div>
@@ -223,7 +222,7 @@ export const ImportMlxModelDialog = ({
             <div className="rounded-lg p-3">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-medium text-muted-foreground">
-                  Model will be saved as:
+                  {uiText("Model will be saved as:") + ' '}
                 </span>
               </div>
               <p className="text-sm font-mono mt-1">
@@ -240,7 +239,7 @@ export const ImportMlxModelDialog = ({
             onClick={() => handleOpenChange(false)}
             disabled={importing}
           >
-            Cancel
+            {uiText("Cancel") + ' '}
           </Button>
           <Button
             onClick={handleImport}
@@ -248,7 +247,7 @@ export const ImportMlxModelDialog = ({
             disabled={importing || !selectedPath || !modelName}
           >
             {importing && <IconLoader2 className="mr-2 size-4 animate-spin" />}
-            {importing ? 'Importing...' : 'Import Model'}
+            {importing ? uiText("Importing...") : uiText("Import Model")}
           </Button>
         </div>
       </DialogContent>

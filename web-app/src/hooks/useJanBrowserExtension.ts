@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useState, useCallback, useRef } from 'react'
 import { useServiceHub } from '@/hooks/useServiceHub'
 import { useMCPServers } from '@/hooks/useMCPServers'
@@ -67,7 +68,7 @@ export function useJanBrowserExtension() {
   const handleConnectionSuccess = useCallback(() => {
     setDialogOpen(false)
     setDialogState('closed')
-    toast.success('Jan Browser MCP enabled')
+    toast.success(uiText("Jan Browser MCP enabled"))
   }, [])
 
   /**
@@ -123,7 +124,7 @@ export function useJanBrowserExtension() {
       setIsLoading(true)
 
       await serviceHub.mcp().deactivateMCPServer(JAN_BROWSER_MCP_NAME)
-      toast.warning('Jan Browser MCP disabled — model doesn\'t support vision.')
+      toast.warning(uiText("Jan Browser MCP disabled — model doesn't support vision."))
 
       editServer(JAN_BROWSER_MCP_NAME, {
         ...janBrowserConfig,
@@ -148,8 +149,8 @@ export function useJanBrowserExtension() {
 
     try {
       if (!janBrowserConfig) {
-        toast.error('Jan Browser MCP not found', {
-          description: 'Please check your MCP server configuration',
+        toast.error(uiText("Jan Browser MCP not found"), {
+          description: uiText('Please check your MCP server configuration'),
         })
         return
       }
@@ -199,7 +200,7 @@ export function useJanBrowserExtension() {
       } else {
         // Deactivate the server
         await serviceHub.mcp().deactivateMCPServer(JAN_BROWSER_MCP_NAME)
-        toast.success('Jan Browser MCP disabled')
+        toast.success(uiText("Jan Browser MCP disabled"))
 
         editServer(JAN_BROWSER_MCP_NAME, {
           ...janBrowserConfig,

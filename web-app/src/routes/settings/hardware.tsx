@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { createFileRoute } from '@tanstack/react-router'
 import { route } from '@/constants/routes'
 import SettingsMenu from '@/containers/SettingsMenu'
@@ -512,7 +513,7 @@ function HardwareContent() {
           {isLoading ? (
             <div className="flex items-center justify-center h-32">
               <div className="text-muted-foreground">
-                Loading hardware information...
+                {uiText("Loading hardware information...") + ' '}
               </div>
             </div>
           ) : (

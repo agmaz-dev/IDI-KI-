@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { useState } from 'react'
 
 interface GlobalErrorProps {
@@ -35,33 +36,33 @@ export default function GlobalError({ error }: GlobalErrorProps) {
           </div>
         </div>
         <h1 className="mt-5 text-xl font-bold text-slate-800">
-          Oops! Unexpected error occurred.
+          {uiText("Oops! Unexpected error occurred.") + ' '}
         </h1>
         <p className="lg:text-md my-2 text-slate-600">
-          Something went wrong. Try to{' '}
+          {uiText("Something went wrong. Try to")}{' '}
           <button
             rel="noopener noreferrer"
             className="text-accent hover:underline"
             onClick={() => window.location.reload()}
           >
-            refresh this page
+            {uiText("refresh this page") + ' '}
           </button>{' '}
-          or <br /> feel free to{' '}
+          {uiText("or")} <br /> {uiText("feel free to")}{' '}
           <a
             rel="noopener noreferrer"
             className="text-accent! hover:underline"
             href="https://discord.gg/FTk2MvZwJH"
             target="_blank"
           >
-            contact us
+            {uiText("contact us") + ' '}
           </a>{' '}
-          if the problem persists.
+          {uiText("if the problem persists.") + ' '}
         </p>
         <div
           className="mt-5 w-full md:w-4/5 xl:w-4/6 mx-auto rounded border border-red-400 bg-red-100 px-4 py-3 text-red-700 "
           role="alert"
         >
-          <strong className="font-bold">Error: </strong>
+          <strong className="font-bold">{uiText("Error:")} </strong>
           <span className="block sm:inline">
             {error instanceof Error ? error.message : String(error)}
           </span>
@@ -79,7 +80,7 @@ export default function GlobalError({ error }: GlobalErrorProps) {
               onClick={() => setShowFull(!showFull)}
               className="mt-2 text-sm text-red-700 underline focus:outline-none cursor-pointer"
             >
-              {showFull ? 'Show less' : 'Show more'}
+              {showFull ? uiText("Show less") : uiText("Show more")}
             </button>
           </div>
         </div>

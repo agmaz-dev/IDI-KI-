@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { memo } from 'react'
 import { toNumber } from '@/utils/number'
 import { Gauge } from 'lucide-react'
@@ -73,7 +74,7 @@ export const TokenSpeedIndicator = memo(
         <PopoverTrigger asChild>
           <button
             type="button"
-            aria-label="Token speed details"
+            aria-label={uiText("Token speed details")}
             className="text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
           >
             <Gauge size={16} />
@@ -83,13 +84,13 @@ export const TokenSpeedIndicator = memo(
           <div className="flex flex-col gap-1">
             {rawSpeed > 0 && (
               <div className="flex items-center justify-between gap-4">
-                <span className="text-muted-foreground">Generation</span>
+                <span className="text-muted-foreground">{uiText("Generation")}</span>
                 <span className="font-mono">{rawSpeed.toFixed(2)} tps</span>
               </div>
             )}
             {promptSpeed && promptSpeed > 0 && (
               <div className="flex items-center justify-between gap-4">
-                <span className="text-muted-foreground">Reading</span>
+                <span className="text-muted-foreground">{uiText("Reading")}</span>
                 <span className="font-mono">{promptSpeed.toFixed(2)} tps</span>
               </div>
             )}

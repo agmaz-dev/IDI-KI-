@@ -1,3 +1,4 @@
+import { uiText } from '@/i18n/uiText'
 import { createFileRoute } from '@tanstack/react-router'
 import { route } from '@/constants/routes'
 import SettingsMenu from '@/containers/SettingsMenu'
@@ -367,7 +368,7 @@ function General() {
             </Card>
 
             {/* Advanced - Desktop only */}
-            <Card title="Advanced">
+            <Card title={uiText("Advanced")}>
               {IS_TAURI && (
                 <CardItem
                   title={t('settings:general.janCli')}
@@ -443,7 +444,7 @@ function General() {
                         const token = (huggingfaceToken || '').trim()
                         if (!token) {
                           toast.error(
-                            'Please enter a Hugging Face token to validate'
+                            uiText("Please enter a Hugging Face token to validate")
                           )
                           return
                         }
@@ -463,28 +464,28 @@ function General() {
                           )
                           if (resp.ok) {
                             const data = await resp.json()
-                            toast.success('Token is valid', {
+                            toast.success(uiText("Token is valid"), {
                               description: data?.name
-                                ? `Signed in as ${data.name}`
-                                : 'Your Hugging Face token is valid.',
+                                ? uiText("Signed in as {{name}}", { name: data.name })
+                                : uiText('Your Hugging Face token is valid.'),
                             })
                           } else {
-                            toast.error('Token invalid', {
+                            toast.error(uiText("Token invalid"), {
                               description:
-                                'The provided Hugging Face token is invalid. Please check your token and try again.',
+                                uiText('The provided Hugging Face token is invalid. Please check your token and try again.'),
                             })
                           }
                         } catch (e) {
                           const name = (e as { name?: string })?.name
                           if (name === 'AbortError') {
-                            toast.error('Validation timed out', {
+                            toast.error(uiText("Validation timed out"), {
                               description:
-                                'The validation request timed out. Please check your network connection and try again.',
+                                uiText('The validation request timed out. Please check your network connection and try again.'),
                             })
                           } else {
-                            toast.error('Validation failed', {
+                            toast.error(uiText("Validation failed"), {
                               description:
-                                'A network error occurred while validating the token. Please check your internet connection.',
+                                uiText('A network error occurred while validating the token. Please check your internet connection.'),
                             })
                           }
                         } finally {
@@ -493,7 +494,7 @@ function General() {
                         }
                       }}
                     >
-                      Verify
+                      {uiText("Verify")}
                     </Button>
                   </div>
                 }
