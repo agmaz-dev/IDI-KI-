@@ -1,0 +1,67 @@
+{
+  "welcome": "Hi, wie geht es Dir?",
+  "description": "Wie kann ich Dir heute helfen?",
+  "temporaryChat": "Temporärer Chat",
+  "temporaryChatDescription": "Starte ein temporäres Gespräch, das nicht in deinem Chatverlauf gespeichert wird.",
+  "status": {
+    "empty": "Keine Chats gefunden"
+  },
+  "sendMessage": "Nachricht senden",
+  "newConversation": "Neue Konversation",
+  "clearHistory": "Verlauf löschen",
+  "done": "Fertig",
+  "actions": {
+    "regenerate": "Antwort neu erstellen",
+    "askAgain": "Erneut fragen",
+    "continue": "Antwort fortsetzen",
+    "remember": "Merken",
+    "rememberSaved": "Als „{{name}}“ gespeichert",
+    "rememberExists": "Bereits als „{{name}}“ gespeichert",
+    "rememberFailed": "Konnte nicht gespeichert werden"
+  },
+  "embeddings": {
+    "title": "Dokumente werden vorbereitet",
+    "description": "Die angehängten Dateien werden für die Suche und für Quellenangaben indexiert. Bei großen Dokumenten kann das einen Moment dauern."
+  },
+  "webSources": "Quellen: {{count}}",
+  "reasoning": {
+    "label": "Überlegt …",
+    "thinking": "Überlegt",
+    "working": "Arbeitet …",
+    "showFullTimeline": "Gesamten Verlauf anzeigen",
+    "showCurrentStep": "Nur aktuellen Schritt anzeigen",
+    "thoughtForAWhile": "Einige Sekunden überlegt",
+    "thoughtFor": "{{duration}} lang überlegt",
+    "workedForAWhile": "Einige Sekunden gearbeitet",
+    "workedFor": "{{duration}} lang gearbeitet"
+  },
+  "speech": {
+    "start": "Diktat starten",
+    "stop": "Aufnahme beenden",
+    "cancelMicrophone": "Mikrofonfreigabe abbrechen",
+    "transcribing": "Sprache wird erkannt …",
+    "retry": "Erneut erkennen",
+    "noSpeech": "Keine Sprache erkannt.",
+    "dictationFailed": "Diktat konnte nicht erkannt werden.",
+    "recordingFailed": "Die Aufnahme wurde unterbrochen.",
+    "microphoneFailed": "Mikrofon konnte nicht geöffnet werden. Prüfe die Mikrofonfreigabe in den macOS-Einstellungen.",
+    "read": "Antwort vorlesen",
+    "cancelRead": "Vorbereitung des Vorlesens abbrechen",
+    "stopRead": "Vorlesen stoppen",
+    "readFailed": "Vorlesen fehlgeschlagen."
+  },
+  "notices": {
+    "selectModelFirst": "Wähle ein Modell aus, um den Chat zu starten.",
+    "processingAttachments": "Warte, bis die Anhänge verarbeitet sind.",
+    "attachmentsDisabled": "Anhänge sind in den Einstellungen deaktiviert.",
+    "fileTooLarge": "Datei zu groß",
+    "attachFailed": "Dokumente konnten nicht angehängt werden",
+    "removeAttachmentFailed": "Anhang konnte nicht entfernt werden",
+    "readAudioFailed": "Audiodatei konnte nicht gelesen werden",
+    "readVideoFailed": "Videodatei konnte nicht gelesen werden",
+    "readFileFailed": "Datei konnte nicht gelesen werden",
+    "generationFailed": "Antwort konnte nicht erstellt werden",
+    "stopGenerating": "Antwort stoppen",
+    "clearQueued": "Wartende Nachrichten entfernen ({{count}})"
+  }
+}

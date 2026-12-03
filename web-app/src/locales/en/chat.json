@@ -1,0 +1,67 @@
+{
+  "welcome": "Hi, how are you?",
+  "description": "How can I help you today?",
+  "temporaryChat": "Temporary Chat",
+  "temporaryChatDescription": "Start a temporary conversation that won't be saved to your chat history.",
+  "status": {
+    "empty": "No Chats Found"
+  },
+  "sendMessage": "Send Message",
+  "newConversation": "New Conversation",
+  "clearHistory": "Clear History",
+  "embeddings": {
+    "title": "Preparing your documents",
+    "description": "Indexing the attached files so they can be searched and cited. This may take a moment for large documents."
+  },
+  "actions": {
+    "regenerate": "Regenerate response",
+    "askAgain": "Ask again",
+    "continue": "Continue generating",
+    "remember": "Remember this",
+    "rememberSaved": "Saved to memory as \"{{name}}\"",
+    "rememberExists": "Already in memory as \"{{name}}\"",
+    "rememberFailed": "Could not save to memory"
+  },
+  "done": "Done",
+  "webSources": "{{count}} source(s)",
+  "reasoning": {
+    "label": "Reasoning...",
+    "thinking": "Thinking",
+    "working": "Working...",
+    "showFullTimeline": "Show full timeline",
+    "showCurrentStep": "Show current step only",
+    "thoughtForAWhile": "Thought for a few seconds",
+    "thoughtFor": "Thought for {{duration}}",
+    "workedForAWhile": "Worked for a few seconds",
+    "workedFor": "Worked for {{duration}}"
+  },
+  "speech": {
+    "start": "Start dictation",
+    "stop": "Stop recording",
+    "cancelMicrophone": "Cancel microphone request",
+    "transcribing": "Transcribing …",
+    "retry": "Retry transcription",
+    "noSpeech": "No speech detected.",
+    "dictationFailed": "Transcription failed.",
+    "recordingFailed": "Recording was interrupted.",
+    "microphoneFailed": "Could not open the microphone. Check microphone permissions in macOS Settings.",
+    "read": "Read response aloud",
+    "cancelRead": "Cancel audio preparation",
+    "stopRead": "Stop reading",
+    "readFailed": "Could not read the response aloud."
+  },
+  "notices": {
+    "selectModelFirst": "Please select a model to start chatting.",
+    "processingAttachments": "Please wait for attachments to finish processing",
+    "attachmentsDisabled": "Attachments are disabled in Settings",
+    "fileTooLarge": "File too large",
+    "attachFailed": "Failed to attach documents",
+    "removeAttachmentFailed": "Failed to remove attachment",
+    "readAudioFailed": "Failed to read audio file",
+    "readVideoFailed": "Failed to read video file",
+    "readFileFailed": "Failed to read file",
+    "generationFailed": "Generation failed",
+    "stopGenerating": "Stop generating",
+    "clearQueued": "Clear {{count}} queued message(s)"
+  }
+}
