@@ -664,7 +664,8 @@ export function splitAssistantToolWaves(messages: UIMessage[]): UIMessage[] {
 }
 
 export function coalesceMessagesForAlternation(
-  messages: UIMessage[]
+  messages: UIMessage[],
+  preserveAdjacentUserText = false
 ): UIMessage[] {
   const filtered = messages.filter((m) => !isAssistantMessageEmpty(m))
   if (filtered.length <= 1) return filtered
@@ -676,7 +677,9 @@ export function coalesceMessagesForAlternation(
     if (prev.role === 'user' && cur.role === 'user') {
       out[out.length - 1] = {
         ...cur,
-        parts: carryAttachmentsForward(prev.parts, cur.parts),
+        parts: preserveAdjacentUserText
+          ? [...prev.parts, ...cur.parts]
+          : carryAttachmentsForward(prev.parts, cur.parts),
       }
     } else {
       out.push(cur)
@@ -978,6 +981,10 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
    * index guaranteed to exist -- and overrides only `thread_id`, which is what
    * the engine parks and restores the slot's KV cache by. See CHAT_SLOT_ID.
    */
+  protected get preserveAdjacentUserText(): boolean {
+    return false
+  }
+
   protected slotParams(threadId?: string): Record<string, unknown> {
     return { id_slot: CHAT_SLOT_ID, thread_id: threadId }
   }
@@ -1551,7 +1558,8 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
               )
             )
           )
-        )
+        ),
+        this.preserveAdjacentUserText
       )
     )
     // Anthropic, Gemini and OpenAI Responses build their own request, so a tool

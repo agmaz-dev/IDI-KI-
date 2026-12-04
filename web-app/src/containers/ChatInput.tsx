@@ -1,3 +1,7 @@
+import { CoworkTeamMenu } from '@/containers/CoworkTeamMenu'
+import { useCoworkSessions } from '@/hooks/useCoworkSessions'
+import { emptyCoworkTeam, type CoworkTeam } from '@/lib/coworkTeam'
+import { isCoworkEnabled } from '@/lib/version'
 import { uiText } from '@/i18n/uiText'
 import TextareaAutosize from 'react-textarea-autosize'
 import { cn, formatBytes } from '@/lib/utils'
@@ -175,6 +179,8 @@ type ChatInputProps = {
    * both configure the *next* message rather than the run in flight.
    */
   surfaceControls?: ReactNode
+  teamControl?: ReactNode
+  onLiveSubmit?: (text: string) => boolean
   /**
    * Usage for a surface that keeps no thread messages (Cowork). Rendering the
    * counter here rather than in the caller is what keeps its placement, the
@@ -268,10 +274,13 @@ const ChatInput = memo(function ChatInput({
   scopeKey,
   ownsToolSet = true,
   surfaceControls,
+  teamControl,
+  onLiveSubmit,
   tokenSource,
   highlightedPrefix,
 }: ChatInputProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const [teamDraft, setTeamDraft] = useState<CoworkTeam>(emptyCoworkTeam)
   const highlightRef = useRef<HTMLDivElement>(null)
   const [isFocused, setIsFocused] = useState(false)
   const [rows, setRows] = useState(1)
@@ -663,6 +672,11 @@ const ChatInput = memo(function ChatInput({
       // While the model is still streaming, or the turn's tools are still
       // running, queue the message for later. The queue waits for the tools, so
       // a second turn never starts under a tool loop that Stop still has to end.
+      if ((isStreaming || toolsRunning) && onLiveSubmit && effectivePrompt.trim() && attachments.length === 0) {
+        if (onLiveSubmit(effectivePrompt)) setPrompt('')
+        else toast.info(t('agent-team:cannotSendLive'))
+        return
+      }
       if ((isStreaming || toolsRunning) && queueId) {
         useMessageQueue.getState().enqueue(queueId, {
           id: generateId(),
@@ -2940,6 +2954,21 @@ const ChatInput = memo(function ChatInput({
                       </DropdownMenu>
                     )
                   })()}
+                {teamControl ?? (ownsToolSet && isPlatformTauri() && isCoworkEnabled() && (
+                  <CoworkTeamMenu
+                    lead={selectedModel ? { id: selectedModel.id, provider: selectedProvider } : undefined}
+                    team={teamDraft}
+                    onChange={setTeamDraft}
+                    onOpenWorkspace={() => {
+                      if (!selectedModel) return
+                      const sessions = useCoworkSessions.getState()
+                      const id = sessions.createSession()
+                      sessions.setModel(id, { id: selectedModel.id, provider: selectedProvider })
+                      sessions.setTeam(id, teamDraft)
+                      void router.navigate({ to: '/cowork' })
+                    }}
+                  />
+                ))}
               </div>
               {surfaceControls && (
                 // Keep controls in normal flow so wrapped rows grow the composer.
@@ -2973,6 +3002,17 @@ const ChatInput = memo(function ChatInput({
                 </div>
               )}
 
+              {(isStreaming || toolsRunning) && onLiveSubmit && (
+                <Button type="button" size="icon-sm" variant="default"
+                  className="rounded-full mb-1"
+                  aria-label={t('agent-team:sendToLeader')}
+                  title={t('agent-team:sendToLeader')}
+                  disabled={!prompt.trim() || attachments.length > 0}
+                  onClick={() => void handleSendMessage(prompt)}
+                >
+                  <ArrowRight className="text-primary-fg" />
+                </Button>
+              )}
               {isStreaming || toolsRunning ? (
                 <Tooltip>
                   <TooltipTrigger asChild>

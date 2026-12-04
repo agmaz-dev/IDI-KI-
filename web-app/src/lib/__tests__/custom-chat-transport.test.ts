@@ -472,6 +472,13 @@ describe('coalesceMessagesForAlternation', () => {
     expect(out[0].parts).toEqual([{ type: 'text', text: 'new question' }])
   })
 
+  it('keeps every live question in a Cowork team run', () => {
+    const input = [userMsg('next1', 'where?'), userMsg('next2', 'which route?')]
+    const out = coalesceMessagesForAlternation(input, true)
+    expect(out).toHaveLength(1)
+    expect(out[0].parts).toEqual([...input[0].parts, ...input[1].parts])
+  })
+
   it('keeps only the last of consecutive unanswered user messages', () => {
     const input = [
       userMsg('u1', 'q'),

@@ -206,6 +206,41 @@ describe('runTurn', () => {
     expect(sent[sent.length - 2].role).toBe('assistant')
   })
 
+  it('answers a new user question while the dispatched workers are still running', async () => {
+    const d = deps([textStep('delegated'), textStep('the answer'), textStep('finished')])
+    const messages: UIMessage[] = []
+    const results: string[] = []
+    let workersRunning = true
+    let waits = 0
+    const out = await runTurn({
+      messages: [user('Arbeite parallel')],
+      signal: new AbortController().signal,
+      deps: {
+        ...d,
+        takeUserMessages: () => messages.splice(0),
+        inbox: {
+          take: () => results.splice(0),
+          pending: () => workersRunning || messages.length > 0 || results.length > 0,
+          wait: async () => {
+            if (++waits === 1) messages.push(user('Wo liegt die Anmeldung?'))
+            else {
+              workersRunning = false
+              results.push('Die Programmierer sind fertig.')
+            }
+          },
+        },
+      },
+    })
+    expect(out.stoppedBy).toBe('done')
+    expect(d.sendStep).toHaveBeenCalledTimes(3)
+    expect(d.sendStep.mock.calls[1][0].at(-1)?.parts).toEqual([
+      { type: 'text', text: 'Wo liegt die Anmeldung?' },
+    ])
+    expect(d.sendStep.mock.calls[2][0].at(-1)?.parts).toEqual([
+      { type: 'text', text: '<SYSTEM>\nDie Programmierer sind fertig.\n</SYSTEM>' },
+    ])
+  })
+
   /// The park is the one stretch where nothing is generated; the display is
   /// told when it starts and when it ends, in that order, around the wait.
   it('brackets the park with onParked so the display can say watching', async () => {

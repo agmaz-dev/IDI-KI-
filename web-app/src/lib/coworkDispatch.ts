@@ -34,6 +34,7 @@ export type DispatchContext = {
   /** Mirrors the advertised set. Refused when off, so a call to a tool that was
    * never advertised cannot reach the network the user switched off. */
   webSearch: boolean
+  networkEnabled?: boolean
   /** Applies one `todo` operation and persists the result. */
   onTodo: (input: unknown) => Promise<ToolOutcome>
   /** Suspends until the user answers, or the run is aborted. */
@@ -141,7 +142,7 @@ async function runMonitorOp(
       input,
       (update) => monitors.update(update),
       ctx.readOnlyFolder,
-      useCoworkConfig.getState().networkEnabled,
+      ctx.networkEnabled ?? useCoworkConfig.getState().networkEnabled,
       // Cowork mounts the attached folder writable (shared-folder mode).
       true
     )

@@ -1,3 +1,10 @@
+import { CoworkTeamMenu } from '@/containers/CoworkTeamMenu'
+import {
+  coworkTeamDefinitions,
+  estimateCoworkTeamWeights,
+  planCoworkTeam,
+  teamWriteKey,
+} from '@/lib/coworkTeam'
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import ChatInput from '@/containers/ChatInput'
@@ -115,6 +122,7 @@ import { MAX_AGENT_STEPS } from '@/lib/coworkBudget'
 import {
   abortRun,
   createHandle,
+  getRunHandle,
   releaseHandle,
   isAbortLike,
   answerAsk,
@@ -189,6 +197,8 @@ function sessionMonitorLane(sid: string): MonitorLane {
     stopped: (id) => useCoworkRun.getState().stopMonitor(sid, id),
   }))
 }
+
+let activeTeamRun: string | null = null
 
 function CoworkPage() {
   const { t } = useTranslation()
@@ -478,11 +488,50 @@ function CoworkPage() {
       toast.error(t('common:modelNoTools', { model: selectedModel.id }))
       return
     }
+    const teamProvider = modelState.providers.find((provider) => provider.provider === 'llamacpp')
+    const teamPlan = current.team
+      ? planCoworkTeam(current.team, selectedModel.id, teamProvider)
+      : undefined
+    const parallelTeam = !!teamPlan?.members.length
+    if (activeTeamRun || (parallelTeam && store.sessions.some((item) => getRunHandle(item.id)))) {
+      toast.error(t('agent-team:teamBusy'))
+      return
+    }
+    if (parallelTeam && teamPlan) {
+      if (selectedProvider !== 'llamacpp' || !teamProvider?.active) {
+        toast.error(t('agent-team:localLead'))
+        return
+      }
+      if (teamPlan.unavailable.length) {
+        toast.error(t('agent-team:missingModel', { model: teamPlan.unavailable.join(', ') }))
+        return
+      }
+      if (teamPlan.modelLimit > 0 && teamPlan.modelIds.length > teamPlan.modelLimit) {
+        toast.error(t('agent-team:modelLimit', { count: teamPlan.modelIds.length }))
+        return
+      }
+      if (teamPlan.requiredSlots > 1 && teamPlan.parallel < teamPlan.requiredSlots) {
+        toast.error(t('agent-team:slotLimit', { count: teamPlan.requiredSlots }))
+        return
+      }
+    }
     if (!current.model && modelChoice) store.setModel(sid, modelChoice)
     // Claim this session before asynchronous preparation. Another session may
     // submit immediately, but a second request in this one must wait.
     const handle = createHandle(sid, crypto.randomUUID())
     const controller = handle.outer
+    if (parallelTeam) activeTeamRun = handle.runId
+    const userMessages: string[] = []
+    const teamJobs: Promise<unknown>[] = []
+    const inbox = new SubagentInbox()
+    if (parallelTeam) {
+      handle.sendToLeader = (message) => {
+        if (controller.signal.aborted) return false
+        userMessages.push(message)
+        inbox.notify()
+        return true
+      }
+    }
     useCoworkRun
       .getState()
       .beginRun(sid, handle.runId, text ?? '', attachments?.media)
@@ -510,6 +559,28 @@ function CoworkPage() {
     let outcome: RunOutcome | null = null
     let thrown: Pick<RunOutcome, 'stoppedBy' | 'errorText'> | null = null
     try {
+      if (parallelTeam && teamPlan) {
+        const [hardware, localModels, resident] = await Promise.all([
+          serviceHub.hardware().getSystemUsage().catch(() => null),
+          serviceHub.models().fetchModels().catch(() => null),
+          getLoadedModels().catch(() => null),
+        ])
+        if (controller.signal.aborted) return
+        const additional = localModels && resident
+          ? estimateCoworkTeamWeights(teamPlan.modelIds, localModels, resident)
+          : null
+        if (hardware && hardware.total_memory > 0 && additional !== null
+          && additional > Math.max(0, hardware.total_memory - hardware.used_memory) * 1024 ** 2) {
+          toast.error(t('agent-team:lowMemory'))
+          return
+        }
+        // Warm the team through the existing router, one load at a time.
+        // On-demand concurrent cold loads can otherwise evict each other.
+        for (const id of teamPlan.modelIds) {
+          if (controller.signal.aborted) return
+          await serviceHub.models().startModel(teamProvider!, id)
+        }
+      }
       // Display the invocation, but expand it only in the model's history. Keep
       // this in the shared request path so edits, retries and queued turns also
       // invoke skills instead of sending the slash text as an ordinary prompt.
@@ -602,17 +673,29 @@ function CoworkPage() {
       await getSandboxStatus()
       // Read once per run, not subscribed: the advertised set is frozen for the
       // run anyway, so a mid-run flip in Settings would only desync the prompt.
-      const webSearch = useWebSearchConfig.getState().webSearchEnabled
+      const webSearch = !parallelTeam && useWebSearchConfig.getState().webSearchEnabled
       // One snapshot per run, shared with every child this run dispatches.
       const environment = await getCoworkEnvironment()
       const failedReadPaths = current?.planMode ? new Set<string>() : undefined
+      const runDefinitions = teamPlan ? coworkTeamDefinitions(teamPlan) : subagentDefs
+      const teamInstructions = parallelTeam && teamPlan ? [
+        '# Leitung des lokalen Agententeams',
+        current.team?.leadTask ? `Aufgabe der Leitung: ${current.team.leadTask}` : '',
+        ...teamPlan.members.map((member) => `- ${member.key}: ${member.name}${member.task ? ` – ${member.task}` : ''}`),
+        'Nutze nur diese Agenten. Gib unabhängige Aufträge gemeinsam in einer Phase ab, damit sie parallel laufen.',
+        'Prüfe vor der Verteilung Schnittstellen, Aufrufer, gemeinsame Dateien und Tests. Plane voneinander abhängige Änderungen phasenweise.',
+        'Teile die zu ändernden Dateien klar zu. Übernimm Nebenaufträge und Fragen im Chat, während die Agenten arbeiten. Prüfe Nachfragen sofort beim nächsten Schritt.',
+        'Prüfe zurückgemeldete Änderungen im Zusammenhang, passe abhängige Teile an und führe passende Prüfungen am gemeinsamen Stand aus.',
+        'Melde erst nach Eingang der Ergebnisse und den gemeinsamen Prüfungen den Abschluss. Nenne fehlgeschlagene oder nicht ausgeführte Prüfungen ausdrücklich.',
+      ].filter(Boolean).join('\n') : undefined
       const runConfig = {
         model: { provider: selectedProvider, id: selectedModel.id },
         planMode: current?.planMode ?? false,
-        subagentNames: subagentDefs.map((d) => d.name),
+        subagentNames: runDefinitions.map((d) => d.name),
+        teamInstructions,
         // Always on at depth 0, even with nothing saved: an unknown name runs as
         // a focused general-purpose subagent, as it does in Rust.
-        allowSubagents: true,
+        allowSubagents: !teamPlan || parallelTeam,
         webSearch,
         workspacePath,
         readOnlyFolder: current?.folder ?? null,
@@ -620,9 +703,9 @@ function CoworkPage() {
       const transport = new CoworkChatTransport(sid, runConfig)
       await transport.refreshTools()
 
-      // Owned by this request: children cannot outlive the run whose signal
-      // aborts them, so a fresh inbox per run can never hold a stale ping.
-      const inbox = new SubagentInbox()
+      const busyMembers = new Set<string>()
+      const fileOwners = new Map<string, string>()
+      const workerTools = new Set(['read', 'ls', 'find', 'grep', 'write', 'edit', 'skill_list', 'skill_read'])
       // The session's, not the run's: a watcher keeps going after this run has
       // answered, and its pings are drained by whichever run is up next.
       const monitorLane = sessionMonitorLane(sid)
@@ -695,17 +778,35 @@ function CoworkPage() {
               trigger: 'submit-message',
               messageId: undefined,
             } as any),
-          dispatch: (call) =>
+          dispatch: (call) => {
+            if (parallelTeam && busyMembers.size && ['shell', 'bash'].includes(call.toolName)) {
+              return Promise.resolve({
+                output: 'Das Team arbeitet noch an Dateien. Führe Befehle und gemeinsame Tests nach den Rückmeldungen aus. Unabhängige Dateien kannst du weiterhin bearbeiten.',
+                isError: true,
+              })
+            }
+            if (parallelTeam && busyMembers.size && ['write', 'edit'].includes(call.toolName)) {
+              const path = (call.input as { path?: unknown } | null)?.path
+              const key = teamWriteKey(current.folder ?? workspacePath, path)
+              if (!key || (fileOwners.has(key) && fileOwners.get(key) !== 'lead')) {
+                return Promise.resolve({
+                  output: 'Ein Agent bearbeitet diese Datei bereits oder der Pfad ist unklar. Warte auf die Rückmeldung.',
+                  isError: true,
+                })
+              }
+              fileOwners.set(key, 'lead')
+            }
             // Timed through the shared runtime store, which is what puts a
             // ticking duration on the tool's own card. Calls run one at a time
             // here, so each is its own queue of one.
-            withToolTiming(call.toolCallId, () =>
+            return withToolTiming(call.toolCallId, () =>
               dispatchCoworkTool(call, {
                 sessionId: sid,
                 readOnlyFolder: current?.folder ?? null,
                 planMode: runConfig.planMode,
                 failedReadPaths,
                 webSearch,
+                networkEnabled: parallelTeam ? false : undefined,
                 monitors: monitorLane,
                 onTodo: async (input) => {
                   const result = applyTodoOp(
@@ -768,6 +869,13 @@ function CoworkPage() {
                   if (typeof plan === 'string') {
                     return { output: `ERROR: ${plan}`, isError: true }
                   }
+                  if (teamPlan) {
+                    const keys = new Set(teamPlan.members.map((member) => member.key))
+                    const requested = plan.phases.flatMap((phase) => phase.subagents)
+                    if (requested.some((request) => !keys.has(request.name) || busyMembers.has(request.name))) {
+                      return { output: 'Wähle ausschließlich freie, aktivierte Agenten aus dem Team.', isError: true }
+                    }
+                  }
                   if (!transport.model) {
                     return {
                       output:
@@ -784,7 +892,7 @@ function CoworkPage() {
                     for (const req of phase.subagents) {
                       const resolved = resolveSubagent(
                         req,
-                        subagentDefs,
+                        runDefinitions,
                         parentTools
                       )
                       if ('error' in resolved) {
@@ -817,7 +925,7 @@ function CoworkPage() {
                     useCoworkRun.getState().planSubagents(sid, pending)
                   }
 
-                  const model = transport.model
+                  const parentModel = transport.model
                   // `BLACKBOARD_DIR_DISPLAY` (/tmp/blackboard) is only where the
                   // scratch surfaces on Linux, where the sandbox binds it over
                   // /tmp (`scratch_display_path`). On macOS/Windows the scratch
@@ -834,8 +942,10 @@ function CoworkPage() {
                   // dispatching (mirrors the Rust `plans_pending` guard).
                   // Released once, in the finally below.
                   inbox.begin()
-                  void runDispatchPlan(plan, callId, {
-                    runOne: (req, description, id) => {
+                  const scheduled = plan.phases.flatMap((phase) => phase.subagents)
+                  if (parallelTeam) scheduled.forEach((request) => busyMembers.add(request.name))
+                  const job = runDispatchPlan(plan, callId, {
+                    runOne: async (req, description, id) => {
                       const resolved = resolvedByName.get(req.name)
                       if (!resolved) {
                         // Unreachable: every name was resolved above. Guard for
@@ -847,13 +957,22 @@ function CoworkPage() {
                           sessionTokens: 0,
                         })
                       }
+                      const member = teamPlan?.members.find((entry) => entry.key === req.name)
+                      const displayName = member?.name ?? req.name
+                      const model = member
+                        ? await ModelFactory.createModel(member.modelId, teamProvider!, {
+                            id_slot: member.slot,
+                            thread_id: `cowork:${sid}:${id}`,
+                          })
+                        : parentModel
+                      const tools = parallelTeam
+                        ? Object.fromEntries(Object.entries(transport.advertisedTools).filter(([name]) => workerTools.has(name)))
+                        : transport.advertisedTools
                       return runSubagent({
                         resolved,
                         description,
-                        // The parent's instance: a second one would mean a
-                        // second llama-server load for the same model.
                         model,
-                        parentTools: transport.advertisedTools,
+                        parentTools: tools,
                         system: {
                           workspacePath,
                           readOnlyFolder: current?.folder ?? null,
@@ -865,12 +984,27 @@ function CoworkPage() {
                         // A child never gets `todo`/`ask`/`task`, so these refuse
                         // rather than execute: a model can still emit a call to a
                         // tool that was never advertised.
-                        dispatch: (call) =>
-                          dispatchCoworkTool(call, {
+                        dispatch: (call) => {
+                          if (parallelTeam && !workerTools.has(call.toolName)) {
+                            return Promise.resolve({ output: 'Dieses Werkzeug steht nur der Leitung zur Verfügung.', isError: true })
+                          }
+                          if (parallelTeam && ['write', 'edit'].includes(call.toolName)) {
+                            const path = (call.input as { path?: unknown } | null)?.path
+                            const key = teamWriteKey(current.folder ?? workspacePath, path)
+                            if (!key || (fileOwners.has(key) && fileOwners.get(key) !== req.name)) {
+                              return Promise.resolve({
+                                output: 'Eine andere Rolle bearbeitet diese Datei oder der Pfad ist unklar. Melde den Konflikt der Leitung.',
+                                isError: true,
+                              })
+                            }
+                            fileOwners.set(key, req.name)
+                          }
+                          return dispatchCoworkTool(call, {
                             sessionId: sid,
                             readOnlyFolder: current?.folder ?? null,
-                            planMode: current?.planMode ?? false,
+                            planMode: runConfig.planMode,
                             webSearch,
+                            networkEnabled: parallelTeam ? false : undefined,
                             // A child has no inbox for a watcher to ping.
                             monitors: null,
                             onTodo: async () => ({
@@ -887,16 +1021,17 @@ function CoworkPage() {
                               output: 'A subagent cannot dispatch subagents.',
                               isError: true,
                             }),
-                          }),
+                          })
+                        },
                         events: {
                           onQueued: (waiting) =>
                             useCoworkRun
                               .getState()
-                              .queueSubagent(sid, id, req.name, waiting),
+                              .queueSubagent(sid, id, displayName, waiting),
                           onStart: () =>
                             useCoworkRun
                               .getState()
-                              .startSubagent(sid, id, req.name),
+                              .startSubagent(sid, id, displayName),
                           onInner: (event) =>
                             useCoworkRun
                               .getState()
@@ -915,6 +1050,10 @@ function CoworkPage() {
                     // above, inbox.pending() never reads false mid-plan.
                     onDispatch: () => inbox.begin(),
                     onComplete: (id, name, result, savedPath) => {
+                      busyMembers.delete(name)
+                      for (const [path, owner] of fileOwners) {
+                        if (owner === name) fileOwners.delete(path)
+                      }
                       useCoworkRun
                         .getState()
                         .attachSubagentOutput(sid, id, result.output)
@@ -926,7 +1065,7 @@ function CoworkPage() {
                       }
                       inbox.finish(
                         subagentCompletionNotice({
-                          name,
+                          name: teamPlan?.members.find((entry) => entry.key === name)?.name ?? name,
                           callId: id,
                           savedPath,
                           output: result.output,
@@ -958,11 +1097,27 @@ function CoworkPage() {
                     .catch(() => {})
                     .finally(() => inbox.abandon())
 
+                  teamJobs.push(job)
                   return { output: formatDispatchedPlan(plan, blackboardDir) }
                 },
               })
-            ),
+            ).finally(() => {
+              if (!parallelTeam) return
+              for (const [path, owner] of fileOwners) {
+                if (owner === 'lead') fileOwners.delete(path)
+              }
+            })
+          },
           sink,
+          takeUserMessages: () => {
+            const queued = userMessages.splice(0)
+            if (queued.length) pushLive(queued.map((message) => userTurn(message)))
+            return queued.map((message) => ({
+              id: crypto.randomUUID(),
+              role: 'user',
+              parts: [{ type: 'text', text: message }],
+            }))
+          },
           onStep: ({ result, turns, outcomes }) => {
             if (result.usage)
               useCoworkRun.getState().setUsage(sid, result.usage)
@@ -1003,12 +1158,13 @@ function CoworkPage() {
             },
             // A running watcher is not pending work: only a queued match is,
             // so the run ends under a monitor and the user can keep talking.
-            pending: () => inbox.pending() || monitorLane.hasQueued(),
-            wait: () =>
-              Promise.race([
-                inbox.wait(controller.signal),
-                monitorLane.wait(controller.signal),
-              ]),
+            pending: () => userMessages.length > 0 || inbox.pending() || monitorLane.hasQueued(),
+            wait: () => userMessages.length > 0
+              ? Promise.resolve()
+              : Promise.race([
+                  inbox.wait(controller.signal),
+                  monitorLane.wait(controller.signal),
+                ]),
             // The model is idle for the whole wait; the transcript says so
             // instead of showing a "Working…" spinner over nothing.
             onParked: (p) => useCoworkRun.getState().setParked(sid, p),
@@ -1026,6 +1182,12 @@ function CoworkPage() {
             errorText: e instanceof Error ? e.message : String(e),
           }
     } finally {
+      handle.sendToLeader = undefined
+      if (parallelTeam) {
+        if (outcome?.stoppedBy !== 'done') controller.abort()
+        await Promise.allSettled(teamJobs)
+        if (activeTeamRun === handle.runId) activeTeamRun = null
+      }
       // clearCodeRun below also drops the session's load state; this makes the
       // card disappear the instant the run ends, before that broader reset.
       useCoworkRun.getState().setSessionLoadingModel(sid, false)
@@ -1693,6 +1855,17 @@ function CoworkPage() {
                   onStop={handleStop}
                   chatStatus={running ? 'streaming' : 'ready'}
                   tokenSource={tokenSource}
+                  onLiveSubmit={session?.id && getRunHandle(session.id)?.sendToLeader
+                    ? (message) => getRunHandle(session.id)?.sendToLeader?.(message) ?? false
+                    : undefined}
+                  teamControl={
+                    <CoworkTeamMenu
+                      lead={session?.model ?? (selectedModel ? { id: selectedModel.id, provider: selectedProvider } : undefined)}
+                      team={session?.team}
+                      running={running}
+                      onChange={(team) => useCoworkSessions.getState().setTeam(ensureCurrentSession(), team)}
+                    />
+                  }
                   surfaceControls={
                     <>
                       <CoworkPlanToggle

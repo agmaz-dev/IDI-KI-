@@ -24,6 +24,7 @@ export type CoworkRunConfig = CoworkToolOptions & {
   model: ThreadModel
   workspacePath: string | null
   readOnlyFolder: string | null
+  teamInstructions?: string
 }
 
 /**
@@ -135,8 +136,12 @@ export class CoworkChatTransport extends CustomChatTransport {
    * need no instruction here either: they are copied into the workspace and
    * named in the question itself (`withAttachedFiles`).
    */
+  protected override get preserveAdjacentUserText(): boolean {
+    return !!this.config.teamInstructions
+  }
+
   protected override buildSystemPrompt(): string {
-    return buildCoworkSystemPrompt({
+    const prompt = buildCoworkSystemPrompt({
       workspacePath: this.config.workspacePath,
       readOnlyFolder: this.config.readOnlyFolder,
       planMode: this.config.planMode,
@@ -148,6 +153,7 @@ export class CoworkChatTransport extends CustomChatTransport {
       memoryCatalog: this.memoryCatalog,
       environment: this.environment,
     })
+    return this.config.teamInstructions ? `${prompt}\n\n${this.config.teamInstructions}` : prompt
   }
 
   /**

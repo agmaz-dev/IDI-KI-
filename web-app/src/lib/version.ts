@@ -14,4 +14,5 @@ export const isProd = !isNightly && !isBeta && !isDev()
  * Beta releases carry a hyphen too (`0.7.4-beta`), so `isBeta` has to be
  * excluded explicitly - same rule the updater uses to label nightly builds.
  */
-export const isCoworkEnabled = () => (isNightly && !isBeta) || isDev()
+export const isCoworkEnabled = () =>
+  import.meta.env.VITE_JAN_LOCAL_TEAM === 'true' || (isNightly && !isBeta) || isDev()

@@ -1,3 +1,4 @@
+import type { CoworkTeam } from '@/lib/coworkTeam'
 import type { UIMessage } from 'ai'
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
@@ -61,6 +62,7 @@ export type CoworkSession = {
   todos?: TodoList
   /** Plan mode: the agent reads and proposes, without writing. Absent means off. */
   planMode?: boolean
+  team?: CoworkTeam
   updated: number
 }
 
@@ -73,6 +75,7 @@ type CoworkSessionsState = {
   setFolder: (id: string, folder: string | null) => void
   setModel: (id: string, model: ThreadModel) => void
   setPlanMode: (id: string, planMode: boolean) => void
+  setTeam: (id: string, team: CoworkTeam) => void
   setTitle: (id: string, title: string) => void
   setMessages: (id: string, messages: UIMessage[]) => void
   setGoal: (id: string, goal: CoworkGoal | null) => void
@@ -207,6 +210,13 @@ export const useCoworkSessions = create<CoworkSessionsState>()(
       setTodos: (id, todos) =>
         set((s) => ({
           sessions: s.sessions.map((x) => (x.id === id ? { ...x, todos } : x)),
+        })),
+
+      setTeam: (id, team) =>
+        set((s) => ({
+          sessions: s.sessions.map((session) =>
+            session.id === id ? { ...session, team, updated: now() } : session
+          ),
         })),
 
       setPlanMode: (id, planMode) =>

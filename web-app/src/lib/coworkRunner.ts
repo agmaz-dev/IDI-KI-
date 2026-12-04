@@ -69,6 +69,7 @@ export type RunHandle = {
   tools: AbortController
   subagents: Map<string, AbortController>
   pendingAsks: Map<string, (answers: AskAnswer[] | null) => void>
+  sendToLeader?: (message: string) => boolean
 }
 
 const handles = new Map<string, RunHandle>()
@@ -381,6 +382,7 @@ export type RunDeps = {
    * backgrounded subagent finishing. Omitted by a child run, which cannot
    * dispatch subagents of its own.
    */
+  takeUserMessages?: () => UIMessage[]
   inbox?: {
     take: () => string[]
     pending: () => boolean
@@ -452,6 +454,7 @@ export async function runTurn(opts: {
     // Anything that finished since the last request reaches the model here, as
     // a marked user turn rather than an invented tool result: nothing was
     // called this step.
+    messages.push(...(deps.takeUserMessages?.() ?? []))
     attachPings(messages, deps.inbox?.take() ?? [])
 
     // A snapshot, not the live array: the loop pushes to `messages` after the

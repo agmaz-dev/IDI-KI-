@@ -54,7 +54,7 @@ import type { StreamEvent } from '@/hooks/useCoworkRun'
  */
 
 /** Concurrent children, mirroring `DEFAULT_MAX_PARALLEL_SUBAGENTS`. */
-export const MAX_PARALLEL_SUBAGENTS = 3
+export const MAX_PARALLEL_SUBAGENTS = 4
 
 /**
  * Characters of a child's answer carried in a ping that has no file to point
@@ -219,6 +219,10 @@ export class SubagentInbox {
       this.waiters.push(done)
       signal?.addEventListener('abort', done, { once: true })
     })
+  }
+
+  notify(): void {
+    this.wake()
   }
 
   private wake(): void {
